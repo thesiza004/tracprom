@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraçaProm - Tableau de bord KPI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.3.6/css/buttons.bootstrap5.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --info-color: #1abc9c;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-color);
+        }
+        
+        .navbar-brand img {
+            height: 40px;
+        }
+        
+        .sidebar {
+            background-color: var(--primary-color);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            width: 250px;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        .sidebar-menu {
+            padding: 0;
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 10px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu li:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-menu li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-menu li.active {
+            background-color: rgba(52, 152, 219, 0.3);
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-weight: 600;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .kpi-card {
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .kpi-card.primary {
+            background-color: var(--primary-color);
+        }
+        
+        .kpi-card.success {
+            background-color: var(--success-color);
+        }
+        
+        .kpi-card.warning {
+            background-color: var(--warning-color);
+        }
+        
+        .kpi-card.danger {
+            background-color: var(--danger-color);
+        }
+        
+        .kpi-card.info {
+            background-color: var(--info-color);
+        }
+        
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .kpi-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .kpi-icon {
+            font-size: 3rem;
+            opacity: 0.2;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .kpi-card:hover .kpi-icon {
+            opacity: 0.3;
+            transform: scale(1.1);
+        }
+        
+        .kpi-trend {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .trend-up {
+            color: #e74c3c;
+        }
+        
+        .trend-down {
+            color: #2ecc71;
+        }
+        
+        .trend-neutral {
+            color: #3498db;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        .filter-section {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: none;
+        }
+        
+        .data-table {
+            margin-top: 20px;
+        }
+        
+        .badge {
+            padding: 5px 10px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background-color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .badge-danger {
+            background-color: var(--danger-color);
+        }
+        
+        .badge-info {
+            background-color: var(--info-color);
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                margin-left: -250px;
+            }
+            
+            .sidebar.active {
+                margin-left: 0;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .main-content.active {
+                margin-left: 250px;
+            }
+            
+            .kpi-card {
+                margin-bottom: 15px;
+            }
+            
+            .kpi-value {
+                font-size: 2rem;
+            }
+            
+            .kpi-icon {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .spinner-border {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-width: 0.2em;
+        }
+        
+        .refresh-btn {
+            position: relative;
+        }
+        
+        .refresh-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+        }
+        
+        .refreshing .refresh-icon {
+            opacity: 0;
+        }
+        
+        .refreshing .refresh-spinner {
+            display: block;
+        }
+        
+        .tab-content {
+            padding-top: 20px;
+        }
+        
+        .nav-tabs .nav-link {
+            border: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 10px 20px;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            background-color: transparent;
+        }
+        
+        .nav-tabs .nav-link:hover:not(.active) {
+            color: var(--secondary-color);
+        }
+        
+        .export-btn-group {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="prominox.png" alt="TraçaProm Logo" class="img-fluid">
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+            <li><a href="module1.html"><i class="fas fa-barcode"></i> Lots MP</a></li>
+            <li><a href="module2.html"><i class="fas fa-exchange-alt"></i> Mouvements</a></li>
+            <li><a href="module3.html"><i class="fas fa-clipboard-list"></i> Ordres</a></li>
+            <li class="active"><a href="#"><i class="fas fa-chart-line"></i> KPI</a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> Paramètres</a></li>
+            <li><a href="#"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container-fluid">
+            <!-- Notification -->
+            <div class="notification">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <span class="notification-message"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+            
+            <!-- Page Header -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h2 class="fw-bold"><i class="fas fa-chart-line me-2"></i> Tableau de bord - KPI</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">TraçaProm</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">KPI</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="btn-group">
+                        <button class="btn btn-primary refresh-btn" id="refreshBtn">
+                            <span class="refresh-icon"><i class="fas fa-sync-alt me-1"></i>Actualiser</span>
+                            <span class="refresh-spinner spinner-border spinner-border-sm"></span>
+                        </button>
+                        <div class="btn-group export-btn-group">
+                            <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-download me-1"></i>Exporter
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" id="exportPdf"><i class="far fa-file-pdf me-2"></i>PDF</a></li>
+                                <li><a class="dropdown-item" href="#" id="exportExcel"><i class="far fa-file-excel me-2"></i>Excel</a></li>
+                                <li><a class="dropdown-item" href="#" id="exportCsv"><i class="fas fa-file-csv me-2"></i>CSV</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filter Section -->
+            <div class="filter-section fade-in">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label for="timeRange" class="form-label">Période</label>
+                        <select class="form-select" id="timeRange">
+                            <option value="7days">7 derniers jours</option>
+                            <option value="30days" selected>30 derniers jours</option>
+                            <option value="90days">90 derniers jours</option>
+                            <option value="month">Ce mois</option>
+                            <option value="lastmonth">Mois précédent</option>
+                            <option value="year">Cette année</option>
+                            <option value="custom">Personnalisée</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3" id="customDateStartContainer" style="display: none;">
+                        <label for="customDateStart" class="form-label">Date de début</label>
+                        <input type="date" class="form-control" id="customDateStart">
+                    </div>
+                    <div class="col-md-3 mb-3" id="customDateEndContainer" style="display: none;">
+                        <label for="customDateEnd" class="form-label">Date de fin</label>
+                        <input type="date" class="form-control" id="customDateEnd">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="kpiGrouping" class="form-label">Regroupement</label>
+                        <select class="form-select" id="kpiGrouping">
+                            <option value="daily">Journalier</option>
+                            <option value="weekly" selected>Hebdomadaire</option>
+                            <option value="monthly">Mensuel</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 text-end">
+                        <button class="btn btn-primary" id="applyFiltersBtn">
+                            <i class="fas fa-filter me-1"></i>Appliquer les filtres
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- KPI Cards -->
+            <div class="row fade-in">
+                <div class="col-md-4">
+                    <div class="kpi-card danger">
+                        <div class="kpi-label">Incidents MP</div>
+                        <div class="kpi-value" id="incidentsCount">0</div>
+                        <div class="kpi-trend">
+                            <i class="fas fa-arrow-up trend-up me-1"></i>
+                            <span id="incidentsTrend">0% vs période précédente</span>
+                        </div>
+                        <i class="fas fa-exclamation-triangle kpi-icon"></i>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="kpi-card info">
+                        <div class="kpi-label">Délai moyen réception → production</div>
+                        <div class="kpi-value" id="avgDelay">0</div>
+                        <div class="kpi-trend">
+                            <i class="fas fa-arrow-down trend-down me-1"></i>
+                            <span id="delayTrend">0% vs période précédente</span>
+                        </div>
+                        <i class="fas fa-clock kpi-icon"></i>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="kpi-card primary">
+                        <div class="kpi-label">Taux de conformité MP</div>
+                        <div class="kpi-value" id="conformityRate">0%</div>
+                        <div class="kpi-trend">
+                            <i class="fas fa-arrow-up trend-down me-1"></i>
+                            <span id="conformityTrend">0% vs période précédente</span>
+                        </div>
+                        <i class="fas fa-check-circle kpi-icon"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs -->
+            <ul class="nav nav-tabs" id="kpiTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="incidents-tab" data-bs-toggle="tab" data-bs-target="#incidents-tab-pane" type="button" role="tab">Incidents MP</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="delays-tab" data-bs-toggle="tab" data-bs-target="#delays-tab-pane" type="button" role="tab">Délais de production</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="details-tab" data-bs-toggle="tab" data-bs-target="#details-tab-pane" type="button" role="tab">Détails des données</button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="kpiTabContent">
+                <!-- Incidents Tab -->
+                <div class="tab-pane fade show active" id="incidents-tab-pane" role="tabpanel" aria-labelledby="incidents-tab">
+                    <div class="row mt-4">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Évolution des incidents MP</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="incidentsChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Répartition par type</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="incidentsPieChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Détail des incidents</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover" id="incidentsTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID Lot</th>
+                                                    <th>Type MP</th>
+                                                    <th>Fournisseur</th>
+                                                    <th>Date réception</th>
+                                                    <th>Statut qualité</th>
+                                                    <th>Commentaires</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Les données seront chargées dynamiquement -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Delays Tab -->
+                <div class="tab-pane fade" id="delays-tab-pane" role="tabpanel" aria-labelledby="delays-tab">
+                    <div class="row mt-4">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Évolution des délais de production</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="delaysChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Répartition par type MP</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="delaysBarChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Détail des délais</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover" id="delaysTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID Lot</th>
+                                                    <th>Type MP</th>
+                                                    <th>Date réception</th>
+                                                    <th>Date production</th>
+                                                    <th>Délai (jours)</th>
+                                                    <th>OF associé</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Les données seront chargées dynamiquement -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Details Tab -->
+                <div class="tab-pane fade" id="details-tab-pane" role="tabpanel" aria-labelledby="details-tab">
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Synthèse des données</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover" id="summaryTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Période</th>
+                                                    <th>Incidents MP</th>
+                                                    <th>Délai moyen (jours)</th>
+                                                    <th>Taux conformité</th>
+                                                    <th>Lots reçus</th>
+                                                    <th>OF réalisés</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Les données seront chargées dynamiquement -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Data Export -->
+    <div class="modal fade" id="exportModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Options d'exportation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="exportTitle" class="form-label">Titre du rapport</label>
+                        <input type="text" class="form-control" id="exportTitle" value="Rapport KPI TraçaProm">
+                    </div>
+                    <div class="mb-3">
+                        <label for="exportPeriod" class="form-label">Période couverte</label>
+                        <input type="text" class="form-control" id="exportPeriod" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Éléments à inclure</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="includeKpis" checked>
+                            <label class="form-check-label" for="includeKpis">
+                                KPI Principaux
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="includeCharts" checked>
+                            <label class="form-check-label" for="includeCharts">
+                                Graphiques
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="includeTables" checked>
+                            <label class="form-check-label" for="includeTables">
+                                Tableaux de données
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" id="confirmExport">Exporter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@1.2.1"></script>
+    <script>
+        // Variables globales
+        let incidentsChart, incidentsPieChart, delaysChart, delaysBarChart;
+        let currentData = {};
+        let refreshInterval;
+        let dataTables = {};
+        
+        $(document).ready(function() {
+            // Initialiser les DataTables
+            initDataTables();
+            
+            // Charger les données initiales
+            loadKpiData();
+            
+            // Configurer l'intervalle de rafraîchissement automatique
+            setupAutoRefresh();
+            
+            // Gestion des événements
+            $('#refreshBtn').click(function() {
+                manualRefresh();
+            });
+            
+            $('#timeRange').change(function() {
+                if ($(this).val() === 'custom') {
+                    $('#customDateStartContainer, #customDateEndContainer').show();
+                    const today = new Date().toISOString().split('T')[0];
+                    const lastMonth = new Date();
+                    lastMonth.setMonth(lastMonth.getMonth() - 1);
+                    const lastMonthFormatted = lastMonth.toISOString().split('T')[0];
+                    $('#customDateStart').val(lastMonthFormatted);
+                    $('#customDateEnd').val(today);
+                } else {
+                    $('#customDateStartContainer, #customDateEndContainer').hide();
+                }
+            });
+            
+            $('#applyFiltersBtn').click(function() {
+                loadKpiData();
+            });
+            
+            // Gestion des exports
+            $('#exportPdf, #exportExcel, #exportCsv').click(function(e) {
+                e.preventDefault();
+                const exportType = $(this).attr('id').replace('export', '').toLowerCase();
+                prepareExport(exportType);
+            });
+            
+            $('#confirmExport').click(function() {
+                const exportType = $('#exportModal').data('export-type');
+                executeExport(exportType);
+                $('#exportModal').modal('hide');
+            });
+        });
+        
+        function initDataTables() {
+            // Tableau des incidents
+            dataTables.incidents = $('#incidentsTable').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/fr-FR.json'
+                },
+                responsive: true,
+                autoWidth: false,
+                order: [[3, 'desc']],
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf'
+                ]
+            });
+            
+            // Tableau des délais
+            dataTables.delays = $('#delaysTable').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/fr-FR.json'
+                },
+                responsive: true,
+                autoWidth: false,
+                order: [[4, 'desc']],
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf'
+                ]
+            });
+            
+            // Tableau de synthèse
+            dataTables.summary = $('#summaryTable').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/fr-FR.json'
+                },
+                responsive: true,
+                autoWidth: false,
+                order: [[0, 'desc']],
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf'
+                ]
+            });
+        }
+        
+        function loadKpiData() {
+            // Afficher l'indicateur de chargement
+            $('#refreshBtn').addClass('refreshing');
+            
+            // Récupérer les paramètres de filtre
+            const filters = getFilters();
+            
+            // Appel API pour récupérer les données
+            fetch('/api/kpi?' + new URLSearchParams(filters))
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erreur réseau');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    currentData = data;
+                    updateKpiCards(data);
+                    updateCharts(data);
+                    updateTables(data);
+                    showNotification('Données mises à jour avec succès', 'success');
+                })
+                .catch(error => {
+                    console.error('Erreur lors du chargement des données:', error);
+                    showNotification('Erreur lors du chargement des données', 'danger');
+                })
+                .finally(() => {
+                    $('#refreshBtn').removeClass('refreshing');
+                });
+        }
+        
+        function getFilters() {
+            const timeRange = $('#timeRange').val();
+            const grouping = $('#kpiGrouping').val();
+            
+            let dateStart, dateEnd;
+            
+            if (timeRange === 'custom') {
+                dateStart = $('#customDateStart').val();
+                dateEnd = $('#customDateEnd').val();
+            } else {
+                const today = new Date();
+                dateEnd = today.toISOString().split('T')[0];
+                
+                switch(timeRange) {
+                    case '7days':
+                        dateStart = new Date(today.setDate(today.getDate() - 7)).toISOString().split('T')[0];
+                        break;
+                    case '30days':
+                        dateStart = new Date(today.setDate(today.getDate() - 30)).toISOString().split('T')[0];
+                        break;
+                    case '90days':
+                        dateStart = new Date(today.setDate(today.getDate() - 90)).toISOString().split('T')[0];
+                        break;
+                    case 'month':
+                        dateStart = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().split('T')[0];
+                        break;
+                    case 'lastmonth':
+                        const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+                        dateStart = lastMonth.toISOString().split('T')[0];
+                        dateEnd = new Date(today.getFullYear(), today.getMonth(), 0).toISOString().split('T')[0];
+                        break;
+                    case 'year':
+                        dateStart = new Date(today.getFullYear(), 0, 1).toISOString().split('T')[0];
+                        break;
+                    default:
+                        dateStart = new Date(today.setDate(today.getDate() - 30)).toISOString().split('T')[0];
+                }
+            }
+            
+            return {
+                dateStart,
+                dateEnd,
+                grouping
+            };
+        }
+        
+        function updateKpiCards(data) {
+            // Mettre à jour la carte des incidents
+            $('#incidentsCount').text(data.incidentsCount);
+            updateTrendElement('#incidentsTrend', data.incidentsTrend);
+            
+            // Mettre à jour la carte des délais
+            $('#avgDelay').text(data.avgDelay.toFixed(1) + ' j');
+            updateTrendElement('#delayTrend', data.delayTrend);
+            
+            // Mettre à jour la carte de conformité
+            $('#conformityRate').text((data.conformityRate * 100).toFixed(1) + '%');
+            updateTrendElement('#conformityTrend', data.conformityTrend);
+        }
+        
+        function updateTrendElement(selector, trend) {
+            const element = $(selector);
+            const value = Math.abs(trend.value);
+            let iconClass, textClass;
+            
+            if (trend.direction === 'up') {
+                iconClass = 'fa-arrow-up trend-up';
+                textClass = 'trend-up';
+            } else if (trend.direction === 'down') {
+                iconClass = 'fa-arrow-down trend-down';
+                textClass = 'trend-down';
+            } else {
+                iconClass = 'fa-equals trend-neutral';
+                textClass = 'trend-neutral';
+            }
+            
+            element.html(`<i class="fas ${iconClass} me-1"></i><span class="${textClass}">${value}% vs période précédente</span>`);
+        }
+        
+        function updateCharts(data) {
+            // Détruire les anciens graphiques s'ils existent
+            if (incidentsChart) incidentsChart.destroy();
+            if (incidentsPieChart) incidentsPieChart.destroy();
+            if (delaysChart) delaysChart.destroy();
+            if (delaysBarChart) delaysBarChart.destroy();
+            
+            // Graphique d'évolution des incidents
+            const incidentsCtx = document.getElementById('incidentsChart').getContext('2d');
+            incidentsChart = new Chart(incidentsCtx, {
+                type: 'line',
+                data: {
+                    labels: data.incidentsTrendData.labels,
+                    datasets: [{
+                        label: 'Incidents MP',
+                        data: data.incidentsTrendData.values,
+                        borderColor: '#e74c3c',
+                        backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: false
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        },
+                        zoom: {
+                            zoom: {
+                                wheel: {
+                                    enabled: true
+                                },
+                                pinch: {
+                                    enabled: true
+                                },
+                                mode: 'xy'
+                            },
+                            pan: {
+                                enabled: true,
+                                mode: 'xy'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Graphique camembert des incidents par type
+            const incidentsPieCtx = document.getElementById('incidentsPieChart').getContext('2d');
+            incidentsPieChart = new Chart(incidentsPieCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.incidentsByType.labels,
+                    datasets: [{
+                        data: data.incidentsByType.values,
+                        backgroundColor: [
+                            '#e74c3c',
+                            '#f39c12',
+                            '#3498db',
+                            '#2ecc71',
+                            '#9b59b6'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        datalabels: {
+                            formatter: (value, ctx) => {
+                                const sum = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                const percentage = (value * 100 / sum).toFixed(1) + '%';
+                                return percentage;
+                            },
+                            color: '#fff',
+                            font: {
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                },
+                plugins: [ChartDataLabels]
+            });
+            
+            // Graphique d'évolution des délais
+            const delaysCtx = document.getElementById('delaysChart').getContext('2d');
+            delaysChart = new Chart(delaysCtx, {
+                type: 'line',
+                data: {
+                    labels: data.delaysTrendData.labels,
+                    datasets: [{
+                        label: 'Délai moyen (jours)',
+                        data: data.delaysTrendData.values,
+                        borderColor: '#1abc9c',
+                        backgroundColor: 'rgba(26, 188, 156, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: false
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.raw.toFixed(1) + ' jours';
+                                }
+                            }
+                        },
+                        zoom: {
+                            zoom: {
+                                wheel: {
+                                    enabled: true
+                                },
+                                pinch: {
+                                    enabled: true
+                                },
+                                mode: 'xy'
+                            },
+                            pan: {
+                                enabled: true,
+                                mode: 'xy'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + ' j';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Graphique en barres des délais par type MP
+            const delaysBarCtx = document.getElementById('delaysBarChart').getContext('2d');
+            delaysBarChart = new Chart(delaysBarCtx, {
+                type: 'bar',
+                data: {
+                    labels: data.delaysByType.labels,
+                    datasets: [{
+                        label: 'Délai moyen (jours)',
+                        data: data.delaysByType.values,
+                        backgroundColor: [
+                            '#3498db',
+                            '#2ecc71',
+                            '#f39c12',
+                            '#e74c3c',
+                            '#9b59b6'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.raw.toFixed(1) + ' jours';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + ' j';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function updateTables(data) {
+            // Tableau des incidents
+            dataTables.incidents.clear();
+            data.incidentsDetails.forEach(incident => {
+                let statusBadge;
+                if (incident.qualite === 'Non conforme') {
+                    statusBadge = '<span class="badge badge-danger">Non conforme</span>';
+                } else {
+                    statusBadge = '<span class="badge badge-warning">En attente</span>';
+                }
+                
+                dataTables.incidents.row.add([
+                    incident.id,
+                    incident.type,
+                    incident.fournisseur,
+                    new Date(incident.dateReception).toLocaleDateString(),
+                    statusBadge,
+                    incident.commentaires || ''
+                ]).draw(false);
+            });
+            
+            // Tableau des délais
+            dataTables.delays.clear();
+            data.delaysDetails.forEach(delay => {
+                dataTables.delays.row.add([
+                    delay.lotId,
+                    delay.type,
+                    new Date(delay.dateReception).toLocaleDateString(),
+                    new Date(delay.dateProduction).toLocaleDateString(),
+                    delay.delayDays,
+                    delay.ofNumber
+                ]).draw(false);
+            });
+            
+            // Tableau de synthèse
+            dataTables.summary.clear();
+            data.summaryData.forEach(summary => {
+                dataTables.summary.row.add([
+                    summary.period,
+                    summary.incidentsCount,
+                    summary.avgDelay.toFixed(1),
+                    (summary.conformityRate * 100).toFixed(1) + '%',
+                    summary.lotsReceived,
+                    summary.ofCompleted
+                ]).draw(false);
+            });
+        }
+        
+        function setupAutoRefresh() {
+            // Démarrer l'intervalle de rafraîchissement (30 secondes)
+            refreshInterval = setInterval(loadKpiData, 30000);
+        }
+        
+        function manualRefresh() {
+            // Réinitialiser l'intervalle de rafraîchissement
+            clearInterval(refreshInterval);
+            loadKpiData();
+            setupAutoRefresh();
+        }
+        
+        function prepareExport(exportType) {
+            // Remplir les informations dans le modal
+            const filters = getFilters();
+            let periodText;
+            
+            if ($('#timeRange').val() === 'custom') {
+                periodText = `Du ${filters.dateStart} au ${filters.dateEnd}`;
+            } else {
+                switch($('#timeRange').val()) {
+                    case '7days':
+                        periodText = '7 derniers jours';
+                        break;
+                    case '30days':
+                        periodText = '30 derniers jours';
+                        break;
+                    case '90days':
+                        periodText = '90 derniers jours';
+                        break;
+                    case 'month':
+                        periodText = 'Ce mois';
+                        break;
+                    case 'lastmonth':
+                        periodText = 'Mois précédent';
+                        break;
+                    case 'year':
+                        periodText = 'Cette année';
+                        break;
+                    default:
+                        periodText = 'Période non spécifiée';
+                }
+            }
+            
+            $('#exportPeriod').val(periodText);
+            $('#exportModal').data('export-type', exportType);
+            $('#exportModal').modal('show');
+        }
+        
+        function executeExport(exportType) {
+            // Cette fonction serait plus complexe dans une implémentation réelle
+            // Pour cet exemple, nous allons simplement exporter les DataTables
+            
+            switch(exportType) {
+                case 'pdf':
+                    // Exporter en PDF
+                    if ($('#kpiTabs .nav-link.active').attr('id') === 'incidents-tab') {
+                        dataTables.incidents.button('pdf').trigger();
+                    } else if ($('#kpiTabs .nav-link.active').attr('id') === 'delays-tab') {
+                        dataTables.delays.button('pdf').trigger();
+                    } else {
+                        dataTables.summary.button('pdf').trigger();
+                    }
+                    break;
+                case 'excel':
+                    // Exporter en Excel
+                    if ($('#kpiTabs .nav-link.active').attr('id') === 'incidents-tab') {
+                        dataTables.incidents.button('excel').trigger();
+                    } else if ($('#kpiTabs .nav-link.active').attr('id') === 'delays-tab') {
+                        dataTables.delays.button('excel').trigger();
+                    } else {
+                        dataTables.summary.button('excel').trigger();
+                    }
+                    break;
+                case 'csv':
+                    // Exporter en CSV
+                    if ($('#kpiTabs .nav-link.active').attr('id') === 'incidents-tab') {
+                        dataTables.incidents.button('csv').trigger();
+                    } else if ($('#kpiTabs .nav-link.active').attr('id') === 'delays-tab') {
+                        dataTables.delays.button('csv').trigger();
+                    } else {
+                        dataTables.summary.button('csv').trigger();
+                    }
+                    break;
+            }
+            
+            showNotification('Exportation en ' + exportType.toUpperCase() + ' lancée', 'success');
+        }
+        
+        function showNotification(message, type) {
+            const notification = $('.notification');
+            const alert = notification.find('.alert');
+            
+            alert.removeClass('alert-success alert-danger alert-warning')
+                 .addClass(`alert-${type}`);
+            
+            notification.find('.notification-message').text(message);
+            notification.fadeIn();
+            
+            setTimeout(function() {
+                notification.fadeOut();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

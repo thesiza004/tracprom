@@ -1,0 +1,102 @@
+[
+  {
+    "id": "b6591236-0db1-4eef-b03f-331ee5aeba80",
+    "numero": "OA-1470",
+    "fournisseur": "Fournisseur C",
+    "date": "2025-08-08",
+    "statut": "Confirmé",
+    "priorite": "Haute",
+    "dateLivraison": "2025-08-14",
+    "commentaires": "",
+    "items": [
+      {
+        "reference": "ACIER-002",
+        "quantite": "780",
+        "unite": "kg",
+        "prix": "8"
+      }
+    ],
+    "createdAt": "2025-08-08T19:27:49.380Z",
+    "updatedAt": "2025-08-08T19:27:49.382Z"
+  },
+  {
+    "id": "58a57186-1de2-42c2-9b31-dc2b5652a7ca",
+    "numero": "OA-8099",
+    "fournisseur": "Fournisseur A",
+    "date": "2025-08-08",
+    "statut": "Confirmé",
+    "priorite": "Haute",
+    "dateLivraison": "2025-08-13",
+    "commentaires": "",
+    "items": [
+      {
+        "reference": "ALU-001",
+        "quantite": "678",
+        "unite": "m",
+        "prix": "90"
+      }
+    ],
+    "createdAt": "2025-08-08T21:04:25.884Z",
+    "updatedAt": "2025-08-08T21:04:25.885Z"
+  },
+  {
+    "id": "dd8d9e27-2171-462e-84cf-f21f52bf5fa4",
+    "numero": "6io5",
+    "fournisseur": "Fournisseur A",
+    "date": "2025-08-16",
+    "statut": "Confirmé",
+    "priorite": "Urgente",
+    "dateLivraison": "2025-08-14",
+    "commentaires": "",
+    "items": [
+      {
+        "reference": "ACIER-002",
+        "quantite": "7899",
+        "unite": "kg",
+        "prix": "99"
+      }
+    ],
+    "createdAt": "2025-08-08T21:05:29.542Z",
+    "updatedAt": "2025-08-08T21:05:29.542Z"
+  },
+  {
+    "id": "43da49c6-c2f2-4a81-9c53-d70d97359a88",
+    "numero": "678",
+    "fournisseur": "Fournisseur B",
+    "date": "2025-08-10",
+    "statut": "En attente",
+    "priorite": "Haute",
+    "dateLivraison": "2025-08-10",
+    "commentaires": "",
+    "items": [
+      {
+        "reference": "ACIER-001",
+        "quantite": "677",
+        "unite": "m",
+        "prix": "9"
+      }
+    ],
+    "createdAt": "2025-08-08T21:06:51.936Z",
+    "updatedAt": "2025-08-08T21:06:51.936Z"
+  },
+  {
+    "id": "55211b1f-4849-4033-bf90-815af047aa5f",
+    "numero": "OA-2912u",
+    "fournisseur": "Fournisseur C",
+    "date": "2025-08-08",
+    "statut": "En attente",
+    "priorite": "Normale",
+    "dateLivraison": "2025-08-07",
+    "commentaires": "",
+    "items": [
+      {
+        "reference": "ALU-001",
+        "quantite": "6586",
+        "unite": "kg",
+        "prix": "90"
+      }
+    ],
+    "createdAt": "2025-08-08T21:08:00.176Z",
+    "updatedAt": "2025-08-08T21:08:00.176Z"
+  }
+]

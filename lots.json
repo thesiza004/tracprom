@@ -1,0 +1,110 @@
+[
+  {
+    "id": "jesa_454",
+    "type": "Aluminium",
+    "quantite": "55",
+    "commande": "67_678",
+    "dateReception": "2025-08-14",
+    "fournisseur": "Fournisseur B",
+    "qualite": "En attente",
+    "commentaires": "dfghjkl;'",
+    "createdAt": "2025-08-07T20:15:54.051Z",
+    "updatedAt": "2025-08-08T09:28:03.643Z"
+  },
+  {
+    "id": "cass568",
+    "type": "Acier",
+    "quantite": "99",
+    "commande": "6780--",
+    "dateReception": "2025-08-04",
+    "fournisseur": "Fournisseur A",
+    "qualite": "En attente",
+    "commentaires": "tyy iyua ol",
+    "createdAt": "2025-08-07T20:20:45.170Z",
+    "updatedAt": "2025-08-07T20:20:45.170Z"
+  },
+  {
+    "id": "tera_78",
+    "type": "Acier",
+    "quantite": "100",
+    "commande": "67i90",
+    "dateReception": "2025-08-06",
+    "fournisseur": "Fournisseur B",
+    "qualite": "Conforme",
+    "commentaires": "nice",
+    "createdAt": "2025-08-07T21:19:39.622Z",
+    "updatedAt": "2025-08-07T21:19:39.622Z"
+  },
+  {
+    "id": "casa_11",
+    "type": "Plastique",
+    "quantite": "100",
+    "commande": "90908",
+    "dateReception": "2025-08-07",
+    "fournisseur": "Fournisseur B",
+    "qualite": "Conforme",
+    "commentaires": "",
+    "createdAt": "2025-08-07T21:36:56.336Z",
+    "updatedAt": "2025-08-07T21:36:56.336Z"
+  },
+  {
+    "id": "ocp_90",
+    "type": "Aluminium",
+    "quantite": "1000",
+    "commande": "6789",
+    "dateReception": "2025-08-07",
+    "fournisseur": "Fournisseur A",
+    "qualite": "Conforme",
+    "commentaires": "",
+    "createdAt": "2025-08-07T22:41:45.044Z",
+    "updatedAt": "2025-08-07T22:41:45.044Z"
+  },
+  {
+    "id": "yyy",
+    "type": "Aluminium",
+    "quantite": "1221",
+    "commande": "456789",
+    "dateReception": "2025-08-07",
+    "fournisseur": "Fournisseur B",
+    "qualite": "Conforme",
+    "commentaires": "",
+    "createdAt": "2025-08-07T22:49:40.305Z",
+    "updatedAt": "2025-08-07T22:49:40.305Z"
+  },
+  {
+    "id": "JESA_899",
+    "type": "Acier",
+    "quantite": "0",
+    "commande": "67i90",
+    "dateReception": "2025-08-08",
+    "fournisseur": "Fournisseur B",
+    "qualite": "Conforme",
+    "commentaires": "",
+    "createdAt": "2025-08-08T07:09:26.241Z",
+    "updatedAt": "2025-08-08T09:34:58.666Z"
+  },
+  {
+    "id": "lala88",
+    "type": "Aluminium",
+    "quantite": "122",
+    "commande": "9545",
+    "dateReception": "2025-08-08",
+    "fournisseur": "Fournisseur B",
+    "qualite": "Non conforme",
+    "commentaires": "",
+    "createdAt": "2025-08-08T07:24:48.425Z",
+    "updatedAt": "2025-08-08T07:24:48.425Z"
+  },
+  {
+    "id": "sico_678",
+    "type": "Acier",
+    "quantite": "0",
+    "commande": "56789o",
+    "dateReception": "2025-08-08",
+    "fournisseur": "Fournisseur C",
+    "qualite": "Conforme",
+    "commentaires": "",
+    "createdAt": "2025-08-08T08:12:52.817Z",
+    "updatedAt": "2025-08-08T09:46:16.581Z"
+  }
+]

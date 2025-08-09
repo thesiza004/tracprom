@@ -1,0 +1,46 @@
+[
+  {
+    "id": "2f7be733-21d7-455b-a0ba-6af4852fc745",
+    "lotId": "jesa_454",
+    "quantite": 2,
+    "dateMouvement": "2025-08-08T09:27",
+    "operateur": "Operateur 1",
+    "destination": "Atelier peinture",
+    "commentaires": "",
+    "createdAt": "2025-08-08T09:28:03.643Z",
+    "updatedAt": "2025-08-08T09:28:03.643Z"
+  },
+  {
+    "id": "5a1fbb8e-31d1-459a-82aa-e1039bbefa4d",
+    "lotId": "JESA_899",
+    "quantite": 22,
+    "dateMouvement": "2025-08-08T09:28",
+    "operateur": "Operateur 3",
+    "destination": "Externe",
+    "commentaires": "",
+    "createdAt": "2025-08-08T09:28:43.330Z",
+    "updatedAt": "2025-08-08T09:28:43.330Z"
+  },
+  {
+    "id": "48f837ce-7209-4a87-a934-591ebf0f56ab",
+    "lotId": "JESA_899",
+    "quantite": 78,
+    "dateMouvement": "2025-08-08T09:34",
+    "operateur": "Operateur 1",
+    "destination": "Atelier soudure",
+    "commentaires": "",
+    "createdAt": "2025-08-08T09:34:58.666Z",
+    "updatedAt": "2025-08-08T09:34:58.666Z"
+  },
+  {
+    "id": "6c879f6e-2741-4868-bdd5-d39a899fd4fd",
+    "lotId": "sico_678",
+    "quantite": 12,
+    "dateMouvement": "2025-08-23T09:45",
+    "operateur": "Operateur 3",
+    "destination": "Atelier soudure",
+    "commentaires": "",
+    "createdAt": "2025-08-08T09:46:16.581Z",
+    "updatedAt": "2025-08-08T09:46:16.581Z"
+  }
+]

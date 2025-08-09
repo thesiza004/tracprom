@@ -1,0 +1,22 @@
+[
+  {
+    "id": "f43d03fa-bd57-4553-b13b-73267d6ac6e7",
+    "numero": "OF-1891",
+    "client": "Client A",
+    "date": "2025-08-08",
+    "statut": "En cours",
+    "priorite": "Normale",
+    "dateLivraison": "2025-08-20",
+    "commentaires": "",
+    "items": [
+      {
+        "reference": "ACIER-002",
+        "quantite": "79",
+        "unite": "m",
+        "commande": "890 67"
+      }
+    ],
+    "createdAt": "2025-08-08T19:31:27.218Z",
+    "updatedAt": "2025-08-08T19:31:27.218Z"
+  }
+]
