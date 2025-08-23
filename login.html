@@ -2,17 +2,18 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Authentification TraçaProm</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+            
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
+            --primary-color: #1B2A47;
+            --secondary-color: #2B4886;
+            --accent-color: #3498db;
             --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
+            --dark-color: #1B2A47;
             --success-color: #2ecc71;
             --warning-color: #f39c12;
             --danger-color: #e74c3c;
@@ -20,47 +21,118 @@
         
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            color: white;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .navbar {
+            background-color: var(--primary-color) !important;
+            padding: 0.5rem 1rem;
+        }
+
+        .navbar-brand img {
+            height: 40px;
+            width: auto;
+        }
+
+        .navbar .nav-link {
+            color: #fff !important;
+            padding: 0.5rem 1rem;
+            font-weight: normal;
+            text-decoration: none;
+        }
+
+        .navbar .nav-link:hover {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .hero-section {
             background: linear-gradient(135deg, #1e3c72, #2a5298);
-            height: 100vh;
+            min-height: 40vh;
             display: flex;
             align-items: center;
-            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            padding: 2rem 0;
+        }
+
+        .hero-section h1 {
             color: white;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-section .lead {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
         }
         
         .auth-container {
             width: 100%;
             max-width: 1200px;
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            margin: 20px auto;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
         
         .auth-header {
-            background-color: var(--primary-color);
+            background-color: rgba(27, 42, 71, 0.6);
             padding: 30px;
             text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
-        
         .auth-header img {
             height: 80px;
             margin-bottom: 15px;
         }
+        .logo-container img {
+            height: 40px;
+        }
         
         .auth-body {
             display: flex;
-            min-height: 500px;
+            min-height: auto;
+            flex-wrap: wrap;
         }
         
         .auth-welcome {
             flex: 1;
-            padding: 40px;
-            background: rgba(44, 62, 80, 0.7);
+            padding: 60px;
+            background: rgba(27, 42, 71, 0.4);
             display: flex;
             flex-direction: column;
             justify-content: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .auth-welcome h1 {
+            font-weight: 600;
+            color: white;
+            font-size: 3.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .auth-welcome .lead {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
         }
         
         .auth-form {
@@ -135,25 +207,14 @@
             color: var(--dark-color);
         }
         
-        .dashboard-sidebar {
-            background-color: var(--primary-color);
-            color: white;
-            min-height: 100vh;
-            position: fixed;
-            width: 250px;
-            padding-top: 20px;
-        }
-        
         .dashboard-header {
             background-color: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            padding: 15px 30px;
-            margin-left: 250px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            padding: 10px 20px;
         }
         
         .dashboard-content {
-            margin-left: 250px;
-            padding: 30px;
+            padding: 20px;
         }
         
         .user-card {
@@ -191,41 +252,51 @@
         
         .module-card {
             background: white;
-            border-radius: 15px;
+            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
             height: 100%;
             display: flex;
             flex-direction: column;
+            padding: 20px;
+            border: 1px solid #e5e7eb;
+            min-height: 220px;
         }
         
         .module-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         }
         
         .module-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            color: var(--secondary-color);
+            width: 40px;
+            height: 40px;
+            background: #f0f7ff;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
         }
         
-        .module-card-header {
-            padding: 20px;
-            background-color: rgba(52, 152, 219, 0.1);
-            text-align: center;
+        .module-icon i {
+            font-size: 16px;
+            color: #1a73e8;
         }
-        
-        .module-card-body {
-            padding: 20px;
-            flex-grow: 1;
+
+        .module-card h5 {
+            color: #1f2937;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
         }
-        
-        .module-card-footer {
-            padding: 15px 20px;
-            background-color: #f8f9fa;
-            text-align: center;
+
+        .module-card p {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.4;
+            margin-bottom: 16px;
         }
         
         .history-item {
@@ -268,43 +339,7 @@
             color: var(--secondary-color);
         }
         
-        .sidebar-menu {
-            list-style: none;
-            padding: 0;
-            margin-top: 30px;
-        }
-        
-        .sidebar-menu li {
-            padding: 12px 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s;
-        }
-        
-        .sidebar-menu li:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-        
-        .sidebar-menu li a {
-            color: white;
-            text-decoration: none;
-            display: block;
-        }
-        
-        .sidebar-menu li i {
-            margin-right: 10px;
-            width: 20px;
-            text-align: center;
-        }
-        
-        .logo-container {
-            text-align: center;
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .logo-container img {
-            height: 50px;
-        }
+
         
         .notification {
             position: fixed;
@@ -324,7 +359,7 @@
         }
         
         .stats-card.primary {
-            background: linear-gradient(135deg, var(--primary-color), #3a5a80);
+            background: linear-gradient(135deg, var(--primary-color), #85a6cd);
         }
         
         .stats-card.success {
@@ -352,41 +387,24 @@
     <div id="loginPage" class="container">
         <div class="auth-container">
             <div class="auth-header">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDE3SDdBNSA1IDAgMCAxIDcgN0g5Ij48L3BhdGg+PHBhdGggZD0iTTE1IDdoMmE1IDUgMCAwIDEgMCAxMGgtMiI+PC9wYXRoPjxwYXRoIGQ9Ik04IDEyaDgiPjwvcGF0aD48L3N2Zz4=" alt="TraçaProm Logo">
-                <h1>Système d'authentification</h1>
-                <p class="mb-0">Connectez-vous pour accéder à la plateforme</p>
+                <img src="prominox.png" alt="TraçaProm Logo">
+                
             </div>
             <div class="auth-body">
                 <div class="auth-welcome">
-                    <h2 class="mb-4">Bienvenue sur TraçaProm</h2>
-                    <p class="lead">Plateforme de gestion des matières premières et de traçabilité industrielle</p>
+                    <h1 class="display-4 mb-4">TraçaProm</h1>
+                    <p class="lead mb-5">Solution complète de traçabilité des matières premières en production sur commande (MTO)</p>
                     
                     <div class="mt-5">
-                        <h4 class="mb-3">Accès par rôle</h4>
-                        <div class="role-card">
-                            <h4><i class="fas fa-crown me-2"></i>Administrateur</h4>
-                            <ul>
-                                <li>Accès complet à tous les modules</li>
-                                <li>Gestion des utilisateurs</li>
-                                <li>Configuration du système</li>
-                            </ul>
-                        </div>
-                        <div class="role-card">
-                            <h4><i class="fas fa-user-tie me-2"></i>Superviseur</h4>
-                            <ul>
-                                <li>Accès en lecture à tous les modules</li>
-                                <li>Validation des actions critiques</li>
-                                <li>Suivi des indicateurs de performance</li>
-                            </ul>
-                        </div>
-                        <div class="role-card">
-                            <h4><i class="fas fa-user me-2"></i>Opérateur</h4>
-                            <ul>
-                                <li>Enregistrement des lots de matières premières</li>
-                                <li>Suivi des mouvements</li>
-                                <li>Accès limité aux autres modules</li>
-                            </ul>
-                        </div>
+                        <h5><i class="fas fa-shield-alt me-2"></i>Sécurité du système</h5>
+                        <ul class="mt-3">
+                            <li>Authentification sécurisée avec JWT</li>
+                            <li>Contrôle d'accès basé sur les rôles (RBAC)</li>
+                            <li>Journalisation de toutes les actions</li>
+                            <li>Chiffrement des mots de passe</li>
+                        </ul>
+                        
+                        
                     </div>
                 </div>
                 <div class="auth-form">
@@ -414,15 +432,7 @@
                         <div class="mt-4 text-center" id="loginMessage"></div>
                     </form>
                     
-                    <div class="mt-5 pt-4 border-top">
-                        <h5><i class="fas fa-shield-alt me-2"></i>Sécurité du système</h5>
-                        <ul class="mt-3">
-                            <li>Authentification sécurisée avec JWT</li>
-                            <li>Contrôle d'accès basé sur les rôles (RBAC)</li>
-                            <li>Journalisation de toutes les actions</li>
-                            <li>Chiffrement des mots de passe</li>
-                        </ul>
-                    </div>
+                    
                 </div>
             </div>
         </div>
@@ -430,104 +440,71 @@
     
     <!-- Tableau de bord -->
     <div id="dashboardPage" class="dashboard-container d-none">
-        <div class="dashboard-sidebar">
-            <div class="logo-container">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDE3SDdBNSA1IDAgMCAxIDcgN0g5Ij48L3BhdGg+PHBhdGggZD0iTTE1IDdoMmE1IDUgMCAwIDEgMCAxMGgtMiI+PC9wYXRoPjxwYXRoIGQ9Ik04IDEyaDgiPjwvcGF0aD48L3N2Zz4=" alt="TraçaProm Logo">
-            </div>
-            
-            <div class="px-3 mt-4">
-                <div class="user-card">
-                    <div class="user-card-header">
-                        <div class="user-avatar">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <h4 id="currentUsername">Hassan</h4>
-                        <div class="role-badge role-admin" id="currentUserRole">Administrateur</div>
-                    </div>
-                    <div class="user-card-body p-3">
-                        <p class="mb-1"><i class="fas fa-clock me-2"></i>Dernière connexion: <span id="lastLogin">Aujourd'hui, 09:42</span></p>
-                        <p class="mb-0"><i class="fas fa-history me-2"></i>Activité: <span id="userActivity">12 actions aujourd'hui</span></p>
-                    </div>
-                </div>
-            </div>
-            
-            <ul class="sidebar-menu">
-                <li class="mt-4">
-                    <a href="#"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a>
-                </li>
-                <li>
-                    <a href="#" class="module-link" data-module="1"><i class="fas fa-barcode"></i> Lots MP</a>
-                </li>
-                <li>
-                    <a href="#" class="module-link" data-module="2"><i class="fas fa-exchange-alt"></i> Mouvements</a>
-                </li>
-                <li>
-                    <a href="#" class="module-link" data-module="3"><i class="fas fa-clipboard-list"></i> OA/OF</a>
-                </li>
-                <li>
-                    <a href="#" class="module-link" data-module="4"><i class="fas fa-chart-line"></i> KPI Dashboard</a>
-                </li>
-                <li>
-                    <a href="#" class="module-link" data-module="admin"><i class="fas fa-users-cog"></i> Gestion utilisateurs</a>
-                </li>
-                <li>
-                    <a href="#"><i class="fas fa-cog"></i> Paramètres</a>
-                </li>
-                <li>
-                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
-                </li>
-            </ul>
-        </div>
-        
-        <div class="dashboard-header d-flex justify-content-between align-items-center">
-            <h3 class="mb-0">Tableau de bord</h3>
-            <div class="d-flex align-items-center">
-                <div class="me-3">
-                    <i class="fas fa-bell text-muted fs-5"></i>
-                    <span class="badge bg-danger">3</span>
-                </div>
-                <div class="dropdown">
-                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
-                        <i class="fas fa-user me-2"></i> <span id="dashboardUsername">Hassan</span>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="#"><i class="fas fa-user-circle me-2"></i>Mon profil</a></li>
-                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Paramètres</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="#" id="mobileLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Déconnexion</a></li>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <img src="prominox.png" alt="PROMINOX">
+                </a>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/index.html">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Aide</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Paramètres</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="logoutButton">Déconnexion</a>
+                        </li>
                     </ul>
                 </div>
             </div>
+        </nav>
+        <section class="hero-section">
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">TraçaProm</h1>
+                    <p class="lead mb-4">Solution complète de traçabilité des matières premières en production sur commande (MTO)</p>
+                </div>
+                <div class="col-lg-6">
+                    <!-- Image will be added via CSS background -->
+                </div>
+            </div>
         </div>
+        </section>
         
         <div class="dashboard-content">
-            <h4 class="mb-4">Bienvenue, <span id="welcomeUsername">Hassan</span>!</h4>
+            <p class="text-muted mb-4">Bienvenue, <span id="welcomeUsername">Hassan</span>!</p>
             
-            <div class="row mb-4">
+            <div class="row mb-3">
                 <div class="col-md-3">
                     <div class="stats-card primary">
-                        <i class="fas fa-users fs-1 mb-3"></i>
+                        <i class="fas fa-users fs-1 mb-2"></i>
                         <div class="stats-value" id="usersCount">24</div>
                         <div class="stats-label">Utilisateurs actifs</div>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="stats-card success">
-                        <i class="fas fa-boxes fs-1 mb-3"></i>
+                        <i class="fas fa-boxes fs-1 mb-2"></i>
                         <div class="stats-value" id="lotsCount">142</div>
                         <div class="stats-label">Lots MP enregistrés</div>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="stats-card warning">
-                        <i class="fas fa-exchange-alt fs-1 mb-3"></i>
+                        <i class="fas fa-exchange-alt fs-1 mb-2"></i>
                         <div class="stats-value" id="movementsCount">327</div>
                         <div class="stats-label">Mouvements aujourd'hui</div>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="stats-card primary">
-                        <i class="fas fa-clipboard-check fs-1 mb-3"></i>
+                        <i class="fas fa-clipboard-check fs-1 mb-2"></i>
                         <div class="stats-value" id="ofCount">56</div>
                         <div class="stats-label">OF en cours</div>
                     </div>
@@ -578,142 +555,31 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Simulate backend functionality
-        const users = [
-            {
-                id: 1,
-                username: "admin",
-                password: "$2b$10$hashduMotdepasse", // "admin123" en réalité
-                role: "admin",
-                lastLogin: new Date().toISOString()
-            },
-            {
-                id: 2,
-                username: "superviseur",
-                password: "$2b$10$hashduMotdepasse", // "super123"
-                role: "superviseur",
-                lastLogin: new Date(Date.now() - 86400000).toISOString() // Hier
-            },
-            {
-                id: 3,
-                username: "operateur",
-                password: "$2b$10$hashduMotdepasse", // "oper123"
-                role: "operateur",
-                lastLogin: new Date().toISOString()
-            }
-        ];
-        
-        const history = [
-            {
-                userId: 1,
-                username: "admin",
-                action: "Connexion au système",
-                date: new Date().toISOString(),
-                type: "system"
-            },
-            {
-                userId: 1,
-                username: "admin",
-                action: "Modification du profil utilisateur #3",
-                date: new Date(Date.now() - 3600000).toISOString(),
-                type: "user"
-            },
-            {
-                userId: 3,
-                username: "operateur",
-                action: "Ajout du lot MP #142",
-                date: new Date(Date.now() - 7200000).toISOString(),
-                type: "lot"
-            },
-            {
-                userId: 2,
-                username: "superviseur",
-                action: "Validation du mouvement #327",
-                date: new Date(Date.now() - 10800000).toISOString(),
-                type: "movement"
-            },
-            {
-                userId: 1,
-                username: "admin",
-                action: "Création d'un nouvel utilisateur",
-                date: new Date(Date.now() - 14400000).toISOString(),
-                type: "user"
-            }
-        ];
-        
-        // Modules avec autorisations par rôle
-        const modules = [
-            {
-                id: 1,
-                title: "Lots MP",
-                icon: "fa-barcode",
-                description: "Enregistrement et gestion des lots de matières premières",
-                roles: ["admin", "superviseur", "operateur"]
-            },
-            {
-                id: 2,
-                title: "Mouvements MP",
-                icon: "fa-exchange-alt",
-                description: "Suivi des mouvements de matières premières",
-                roles: ["admin", "superviseur", "operateur"]
-            },
-            {
-                id: 3,
-                title: "OA/OF",
-                icon: "fa-clipboard-list",
-                description: "Suivi des ordres d'achat et de fabrication",
-                roles: ["admin", "superviseur"]
-            },
-            {
-                id: 4,
-                title: "KPI Dashboard",
-                icon: "fa-chart-line",
-                description: "Tableau de bord des indicateurs de performance",
-                roles: ["admin", "superviseur"]
-            },
-            {
-                id: "admin",
-                title: "Gestion utilisateurs",
-                icon: "fa-users-cog",
-                description: "Création et gestion des comptes utilisateurs",
-                roles: ["admin"]
-            }
-        ];
-        
-        // Éléments DOM
+    // --- DOM Elements ---
         const loginPage = document.getElementById('loginPage');
         const dashboardPage = document.getElementById('dashboardPage');
         const loginForm = document.getElementById('loginForm');
         const loginMessage = document.getElementById('loginMessage');
         const passwordToggle = document.getElementById('passwordToggle');
-        const logoutBtn = document.getElementById('logoutBtn');
-        const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
         const modulesContainer = document.getElementById('modulesContainer');
         const historyContainer = document.getElementById('historyContainer');
         const usersContainer = document.getElementById('usersContainer');
-        const currentUsername = document.getElementById('currentUsername');
-        const currentUserRole = document.getElementById('currentUserRole');
         const dashboardUsername = document.getElementById('dashboardUsername');
         const welcomeUsername = document.getElementById('welcomeUsername');
-        const lastLogin = document.getElementById('lastLogin');
-        const userActivity = document.getElementById('userActivity');
         const notification = document.querySelector('.notification');
         const notificationMessage = document.querySelector('.notification-message');
         
-        // Fonctions
+        // --- Utility Functions ---
         function showNotification(message, type) {
             notificationMessage.textContent = message;
             notification.classList.remove('d-none');
-            notification.querySelector('.alert').classList.remove(
-                'alert-success', 'alert-danger', 'alert-warning'
-            );
+            notification.querySelector('.alert').classList.remove('alert-success', 'alert-danger', 'alert-warning');
             notification.querySelector('.alert').classList.add(`alert-${type}`);
-            
             setTimeout(() => {
                 notification.classList.add('d-none');
             }, 5000);
         }
-        
+
         function formatDate(dateString) {
             const date = new Date(dateString);
             return date.toLocaleString('fr-FR', {
@@ -724,282 +590,235 @@
                 minute: '2-digit'
             });
         }
-        
         function formatRelativeDate(dateString) {
             const date = new Date(dateString);
             const now = new Date();
             const diffMs = now - date;
             const diffMins = Math.round(diffMs / 60000);
-            
             if (diffMins < 1) return "À l'instant";
             if (diffMins < 60) return `Il y a ${diffMins} min`;
-            
             const diffHours = Math.round(diffMins / 60);
             if (diffHours < 24) return `Il y a ${diffHours} h`;
-            
             const diffDays = Math.round(diffHours / 24);
             return `Il y a ${diffDays} j`;
         }
-        
-        function login(username, password) {
-            // Simulation de vérification d'authentification
-            const user = users.find(u => u.username === username);
-            
-            if (!user) {
-                showNotification("Nom d'utilisateur incorrect", "danger");
+
+        // --- Auth & API ---
+        async function login(username, password) {
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+                if (!data.success) {
+                    showNotification(data.message || 'Erreur de connexion', 'danger');
+                    return false;
+                }
+                localStorage.setItem('token', data.token);
+                return true;
+            } catch (err) {
+                showNotification('Erreur réseau', 'danger');
                 return false;
             }
-            
-            // En réalité, on vérifierait le mot de passe avec bcrypt
-            if (password !== "password") {
-                showNotification("Mot de passe incorrect", "danger");
-                return false;
-            }
-            
-            // Stockage du token JWT simulé dans localStorage
-            const token = JSON.stringify({
-                id: user.id,
-                username: user.username,
-                role: user.role
-            });
-            
-            localStorage.setItem('authToken', token);
-            
-            // Mise à jour de la dernière connexion
-            user.lastLogin = new Date().toISOString();
-            
-            // Journalisation
-            history.unshift({
-                userId: user.id,
-                username: user.username,
-                action: "Connexion au système",
-                date: new Date().toISOString(),
-                type: "system"
-            });
-            
-            return true;
         }
-        
-        function loadDashboard() {
-            const token = localStorage.getItem('authToken');
-            if (!token) {
+
+        async function fetchMe() {
+            const token = localStorage.getItem('token');
+            if (!token) return null;
+            try {
+                const res = await fetch('/api/me', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                if (!res.ok) return null;
+                const data = await res.json();
+                return data.user;
+            } catch {
+                return null;
+            }
+        }
+
+        // --- Dashboard Rendering ---
+        async function loadDashboard() {
+            const user = await fetchMe();
+            if (!user) {
                 showNotification("Session expirée. Veuillez vous reconnecter", "warning");
                 logout();
                 return;
             }
-            
-            const user = JSON.parse(token);
-            
-            // Mise à jour des informations utilisateur
-            currentUsername.textContent = user.username;
-            dashboardUsername.textContent = user.username;
-            welcomeUsername.textContent = user.username;
-            
-            // Mise à jour du rôle
-            currentUserRole.textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
-            currentUserRole.className = `role-badge role-${user.role}`;
-            
-            // Dernière connexion
-            const userData = users.find(u => u.id === user.id);
-            if (userData && userData.lastLogin) {
-                const lastLoginDate = new Date(userData.lastLogin);
-                const today = new Date();
-                
-                if (lastLoginDate.toDateString() === today.toDateString()) {
-                    lastLogin.textContent = `Aujourd'hui, ${lastLoginDate.toLocaleTimeString('fr-FR', {hour: '2-digit', minute:'2-digit'})}`;
-                } else {
-                    lastLogin.textContent = formatDate(userData.lastLogin);
-                }
-            }
-            
-            // Activité utilisateur
-            const userActions = history.filter(a => a.userId === user.id).length;
-            userActivity.textContent = `${userActions} actions aujourd'hui`;
-            
-            // Chargement des modules selon le rôle
+            // Update user info
+            if (dashboardUsername) dashboardUsername.textContent = user.username;
+            if (welcomeUsername) welcomeUsername.textContent = user.username;
+
+            // --- Fetch real-time stats ---
+            // Utilisateurs
+            fetch('/api/users', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') } })
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.success && Array.isArray(data.users)) {
+                        document.getElementById('usersCount').textContent = data.users.length;
+                    } else {
+                        document.getElementById('usersCount').textContent = '-';
+                    }
+                })
+                .catch(() => document.getElementById('usersCount').textContent = '-');
+
+            // Lots
+            fetch('/api/lots', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') } })
+                .then(res => res.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        document.getElementById('lotsCount').textContent = data.length;
+                    } else {
+                        document.getElementById('lotsCount').textContent = '-';
+                    }
+                })
+                .catch(() => document.getElementById('lotsCount').textContent = '-');
+
+            // Mouvements aujourd'hui
+            fetch('/api/mouvements/summary', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') } })
+                .then(res => res.json())
+                .then(data => {
+                    if (data && typeof data.today === 'number') {
+                        document.getElementById('movementsCount').textContent = data.today;
+                    } else {
+                        document.getElementById('movementsCount').textContent = '-';
+                    }
+                })
+                .catch(() => document.getElementById('movementsCount').textContent = '-');
+
+            // OF en cours
+            fetch('/api/ordres/of', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') } })
+                .then(res => res.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        document.getElementById('ofCount').textContent = data.length;
+                    } else {
+                        document.getElementById('ofCount').textContent = '-';
+                    }
+                })
+                .catch(() => document.getElementById('ofCount').textContent = '-');
+
+            // Render modules by role
+            renderModules(user.role);
+            // Hide login, show dashboard
+            loginPage.classList.add('d-none');
+            dashboardPage.classList.remove('d-none');
+            showNotification(`Bienvenue, ${user.username}! Vous êtes connecté en tant que ${user.role}.`, "success");
+        }
+
+        function renderModules(role) {
+            // Define modules and their allowed roles
+            const modules = [
+                { id: 1, title: "Lots MP", icon: "fa-barcode", description: "Enregistrement et gestion des lots de matières premières", roles: ["admin", "superviseur", "operateur"] },
+                { id: 2, title: "Mouvements MP", icon: "fa-exchange-alt", description: "Suivi des mouvements de matières premières", roles: ["admin", "superviseur", "operateur"] },
+                { id: 3, title: "OA/OF", icon: "fa-clipboard-list", description: "Suivi des ordres d'achat et de fabrication", roles: ["admin", "superviseur"] },
+                { id: 4, title: "KPI Dashboard", icon: "fa-chart-line", description: "Tableau de bord des indicateurs de performance", roles: ["admin", "superviseur"] },
+                { id: "admin", title: "Gestion utilisateurs", icon: "fa-users-cog", description: "Création et gestion des comptes utilisateurs", roles: ["admin"] }
+            ];
             modulesContainer.innerHTML = '';
-            const userModules = modules.filter(module => 
-                module.roles.includes(user.role)
-            );
-            
+            const userModules = modules.filter(m => m.roles.includes(role));
             userModules.forEach(module => {
                 const moduleCard = document.createElement('div');
-                moduleCard.className = 'col-md-4 mb-4';
+                moduleCard.className = 'col-lg-4 mb-3';
+                const iconClass = module.id === 1 ? 'fa-boxes' :
+                                module.id === 2 ? 'fa-exchange-alt' :
+                                module.id === 3 ? 'fa-clipboard-list' :
+                                module.id === 4 ? 'fa-chart-line' :
+                                'fa-users-cog';
                 moduleCard.innerHTML = `
                     <div class="module-card">
-                        <div class="module-card-header">
-                            <i class="${module.icon} module-icon"></i>
-                            <h5>${module.title}</h5>
+                        <div class="module-icon">
+                            <i class="fas ${iconClass}"></i>
                         </div>
-                        <div class="module-card-body">
-                            <p class="text-muted">${module.description}</p>
-                        </div>
-                        <div class="module-card-footer">
-                            <button class="btn btn-primary access-module" data-module="${module.id}">
-                                <i class="fas fa-arrow-right me-2"></i>Accéder
-                            </button>
+                        <h5>${module.title}</h5>
+                        <p class="text-muted">${module.description}</p>
+                        <div class="mt-auto">
+                            <button class="btn btn-primary w-100 access-module" data-module="${module.id}">Accéder</button>
                         </div>
                     </div>
                 `;
                 modulesContainer.appendChild(moduleCard);
             });
-            
-            // Chargement de l'historique
-            loadHistory();
-            
-            // Chargement des utilisateurs (seulement pour admin)
-            loadUsers();
-            
-            // Affichage du tableau de bord
-            loginPage.classList.add('d-none');
-            dashboardPage.classList.remove('d-none');
-            
-            // Afficher une notification de bienvenue
-            showNotification(`Bienvenue, ${user.username}! Vous êtes connecté en tant que ${user.role}.`, "success");
         }
-        
-        function loadHistory() {
-            historyContainer.innerHTML = '';
-            const recentHistory = history.slice(0, 5);
-            
-            recentHistory.forEach(item => {
-                const historyItem = document.createElement('div');
-                historyItem.className = `history-item ${item.type === "system" ? 'system' : ''}`;
-                
-                let icon = 'fa-history';
-                if (item.type === "user") icon = 'fa-user-edit';
-                if (item.type === "lot") icon = 'fa-barcode';
-                if (item.type === "movement") icon = 'fa-exchange-alt';
-                
-                historyItem.innerHTML = `
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <i class="fas ${icon} me-2"></i>
-                            <strong>${item.username}</strong>
-                        </div>
-                        <small class="text-muted">${formatRelativeDate(item.date)}</small>
-                    </div>
-                    <div class="mt-2">${item.action}</div>
-                `;
-                
-                historyContainer.appendChild(historyItem);
-            });
-        }
-        
-        function loadUsers() {
-            usersContainer.innerHTML = '';
-            const token = localStorage.getItem('authToken');
-            const currentUser = JSON.parse(token);
-            
-            if (currentUser.role !== 'admin') {
-                usersContainer.innerHTML = '<p class="text-center text-muted">Accès réservé aux administrateurs</p>';
-                return;
-            }
-            
-            users.forEach(user => {
-                const userItem = document.createElement('div');
-                userItem.className = 'd-flex align-items-center mb-3';
-                
-                let roleClass = 'role-operateur';
-                if (user.role === 'admin') roleClass = 'role-admin';
-                if (user.role === 'superviseur') roleClass = 'role-superviseur';
-                
-                userItem.innerHTML = `
-                    <div class="flex-shrink-0">
-                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                            <i class="fas fa-user text-muted"></i>
-                        </div>
-                    </div>
-                    <div class="flex-grow-1 ms-3">
-                        <div class="d-flex justify-content-between">
-                            <strong>${user.username}</strong>
-                            <span class="${roleClass} role-badge">${user.role}</span>
-                        </div>
-                        <small class="text-muted">Dernière connexion: ${formatRelativeDate(user.lastLogin)}</small>
-                    </div>
-                `;
-                
-                usersContainer.appendChild(userItem);
-            });
-        }
-        
+
         function logout() {
-            // Journalisation
-            const token = localStorage.getItem('authToken');
-            if (token) {
-                const user = JSON.parse(token);
-                history.unshift({
-                    userId: user.id,
-                    username: user.username,
-                    action: "Déconnexion du système",
-                    date: new Date().toISOString(),
-                    type: "system"
-                });
-            }
-            
-            localStorage.removeItem('authToken');
-            dashboardPage.classList.add('d-none');
-            loginPage.classList.remove('d-none');
-            loginForm.reset();
+            localStorage.removeItem('token');
+            if (dashboardPage) dashboardPage.classList.add('d-none');
+            if (loginPage) loginPage.classList.remove('d-none');
+            if (loginForm) loginForm.reset();
+            showNotification('Déconnexion réussie.', 'success');
+            setTimeout(() => {
+                window.location.reload();
+            }, 700);
         }
-        
-        function checkAuth() {
-            const token = localStorage.getItem('authToken');
+
+        async function checkAuth() {
+            const token = localStorage.getItem('token');
             if (token) {
-                loadDashboard();
+                await loadDashboard();
             }
         }
-        
-        // Événements
-        loginForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            
-            if (login(username, password)) {
-                loadDashboard();
-            }
-        });
-        
-        passwordToggle.addEventListener('click', function() {
-            const passwordInput = document.getElementById('password');
-            const icon = passwordToggle.querySelector('i');
-            
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                passwordInput.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
-        });
-        
-        logoutBtn.addEventListener('click', logout);
-        mobileLogoutBtn.addEventListener('click', logout);
-        
+
+        // --- Events ---
+        if (loginForm) {
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                if (await login(username, password)) {
+                    await loadDashboard();
+                }
+            });
+        }
+
+        if (passwordToggle) {
+            passwordToggle.addEventListener('click', function() {
+                const passwordInput = document.getElementById('password');
+                const icon = passwordToggle.querySelector('i');
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        }
+
         document.addEventListener('click', function(e) {
             if (e.target.classList.contains('access-module')) {
                 const moduleId = e.target.dataset.module;
-                showNotification(`Accès au module ${moduleId} autorisé`, "success");
+                // Redirige vers la page du module correspondant
+                if (moduleId == 1) window.location.href = 'module1.html';
+                else if (moduleId == 2) window.location.href = 'module2.html';
+                else if (moduleId == 3) window.location.href = 'module3.html';
+                else if (moduleId == 4) window.location.href = 'module4.html';
+                else if (moduleId == 'admin') window.location.href = 'gestion_utilisateur.html';
+                else showNotification(`Module non disponible`, 'warning');
             }
-            
             if (e.target.classList.contains('module-link')) {
                 e.preventDefault();
                 const moduleId = e.target.dataset.module;
-                showNotification(`Accès au module ${moduleId} autorisé`, "success");
+                if (moduleId == 1) window.location.href = 'module1.html';
+                else if (moduleId == 2) window.location.href = 'module2.html';
+                else if (moduleId == 3) window.location.href = 'module3.html';
+                else if (moduleId == 4) window.location.href = 'module4.html';
+                else if (moduleId == 'admin') window.location.href = 'gestion_utilisateur.html';
+                else showNotification(`Module non disponible`, 'warning');
             }
         });
-        
-        // Vérification de l'authentification au chargement
+
         window.addEventListener('DOMContentLoaded', checkAuth);
-        
-        // Initialisation des compteurs
-        document.getElementById('usersCount').textContent = users.length;
-        document.getElementById('lotsCount').textContent = Math.floor(Math.random() * 100) + 100;
-        document.getElementById('movementsCount').textContent = Math.floor(Math.random() * 50) + 20;
-        document.getElementById('ofCount').textContent = Math.floor(Math.random() * 30) + 10;
+
+        // Gestionnaire du bouton de déconnexion
+        document.getElementById('logoutButton').addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+        });
     </script>
 </body>
 </html>

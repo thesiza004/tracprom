@@ -42,5 +42,27 @@
     "commentaires": "",
     "createdAt": "2025-08-08T09:46:16.581Z",
     "updatedAt": "2025-08-08T09:46:16.581Z"
+  },
+  {
+    "id": "79d23c36-e89e-47f7-841f-1bb00e62d2ee",
+    "lotId": "yyy",
+    "quantite": 90,
+    "dateMouvement": "2025-08-22T22:15",
+    "operateur": "Operateur 2",
+    "destination": "Atelier peinture",
+    "commentaires": "",
+    "createdAt": "2025-08-22T22:16:05.630Z",
+    "updatedAt": "2025-08-22T22:16:05.631Z"
+  },
+  {
+    "id": "b09ad2de-78df-4f9d-86e4-1c257ede05c1",
+    "lotId": "jesa_454",
+    "quantite": 55,
+    "dateMouvement": "2025-08-22T22:16",
+    "operateur": "Operateur 1",
+    "destination": "Atelier soudure",
+    "commentaires": "",
+    "createdAt": "2025-08-22T22:16:38.630Z",
+    "updatedAt": "2025-08-22T22:16:38.630Z"
   }
 ]

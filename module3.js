@@ -160,6 +160,9 @@ function validateOF(data) {
 router.post('/oa', (req, res) => {
     try {
         // Validation des données
+        if (!req.body.codeCommande || req.body.codeCommande.trim() === '') {
+            return res.status(400).json({ message: 'Le code commande est obligatoire.' });
+        }
         const validation = validateOA(req.body);
         if (!validation.isValid) {
             return res.status(400).json({ message: validation.message });
@@ -173,10 +176,11 @@ router.post('/oa', (req, res) => {
             return res.status(400).json({ message: 'Un ordre d\'achat avec ce numéro existe déjà' });
         }
         
-        // Créer le nouvel OA avec un ID unique
+        // Créer le nouvel OA avec le code commande comme ID
         const newOA = {
-            id: uuidv4(),
             ...req.body,
+            id: req.body.codeCommande,
+            codeCommande: req.body.codeCommande,
             createdAt: new Date().toISOString(),
             updatedAt: new Date().toISOString()
         };
@@ -236,6 +240,44 @@ router.get('/oa', (req, res) => {
 });
 
 // Routes pour les ordres de fabrication (OF)
+// Suppression d'un OA
+router.delete('/oa/:id', (req, res) => {
+    try {
+        const oas = readData(OA_FILE);
+        const oaId = req.params.id;
+        // Log pour debug
+        console.log('ID reçu pour suppression OA:', oaId);
+        console.log('Liste des IDs OA existants:', oas.map(oa => oa.id));
+        const index = oas.findIndex(oa => oa.id === oaId);
+        if (index === -1) {
+            console.log('Aucun OA trouvé pour cet ID !');
+            return res.status(404).json({ success: false, message: "Ordre d'achat non trouvé" });
+        }
+        oas.splice(index, 1);
+        writeData(OA_FILE, oas);
+        res.json({ success: true });
+    } catch (err) {
+        console.error('Erreur lors de la suppression OA:', err);
+        res.status(500).json({ success: false, message: "Erreur lors de la suppression de l'ordre d'achat" });
+    }
+});
+
+// Suppression d'un OF
+router.delete('/of/:id', (req, res) => {
+    try {
+        const ofs = readData(OF_FILE);
+        const ofId = req.params.id;
+        const index = ofs.findIndex(of => of.id === ofId);
+        if (index === -1) {
+            return res.status(404).json({ success: false, message: "Ordre de fabrication non trouvé" });
+        }
+        ofs.splice(index, 1);
+        writeData(OF_FILE, ofs);
+        res.json({ success: true });
+    } catch (err) {
+        res.status(500).json({ success: false, message: "Erreur lors de la suppression de l'ordre de fabrication" });
+    }
+});
 
 /**
  * @swagger

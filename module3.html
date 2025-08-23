@@ -8,112 +8,100 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.3.6/css/buttons.bootstrap5.min.css">
+    <script src="auth.shared.js"></script>
+    <script src="auth.client.js"></script>
+    <script src="module.shared.js"></script>
     <style>
         :root {
             --primary-color: #2c3e50;
             --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
-            --success-color: #2ecc71;
-            --warning-color: #f39c12;
             --danger-color: #e74c3c;
+            --success-color: #2ecc71;
         }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fa;
-            color: var(--dark-color);
-        }
-        
-        .navbar-brand img {
-            height: 40px;
-        }
-        
+
         .sidebar {
-            background-color: var(--primary-color);
-            color: white;
-            height: 100vh;
-            position: fixed;
             width: 250px;
-            transition: all 0.3s;
-            z-index: 1000;
-        }
-        
-        .sidebar-header {
-            padding: 20px;
-            background-color: rgba(0, 0, 0, 0.2);
-        }
-        
-        .sidebar-menu {
+            background-color: #1a2634;
+            min-height: 100vh;
             padding: 0;
-            list-style: none;
-        }
-        
-        .sidebar-menu li {
-            padding: 10px 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s;
-        }
-        
-        .sidebar-menu li:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-        
-        .sidebar-menu li a {
             color: white;
-            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-logo {
+            height: 40px;
+            width: auto;
             display: block;
+            margin: 0 auto;
         }
-        
-        .sidebar-menu li i {
-            margin-right: 10px;
-            width: 20px;
-            text-align: center;
-        }
-        
-        .sidebar-menu li.active {
-            background-color: rgba(52, 152, 219, 0.3);
-            border-left: 4px solid var(--secondary-color);
-        }
-        
-        .main-content {
-            margin-left: 250px;
-            padding: 20px;
-            transition: all 0.3s;
-        }
-        
-        .card {
-            border: none;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            margin-bottom: 20px;
-        }
-        
-        .card-header {
-            background-color: white;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-            font-weight: 600;
+
+        .sidebar .nav-link {
+            color: #ffffff;
             padding: 15px 20px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            text-decoration: none;
+            font-size: 15px;
+            border-left: 3px solid transparent;
         }
-        
-        .form-section {
-            background-color: white;
-            padding: 30px;
+
+        .sidebar .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .sidebar .nav-link.active {
+            background-color: #3b82f6;
+            border-left-color: white;
+        }
+
+        .sidebar .nav-link i {
+            width: 20px;
+            text-align: center;
+            margin-right: 12px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+        .summary-card {
             border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            margin-bottom: 30px;
+            padding: 15px;
+            margin-bottom: 15px;
+            color: white;
+            position: relative;
         }
-        
-        .form-control, .form-select {
-            height: 45px;
-            border-radius: 5px;
-            border: 1px solid #e0e0e0;
+        .summary-card.primary {
+            background-color: var(--primary-color);
         }
-        
+        .summary-card.success {
+            background-color: var(--success-color);
+        }
+        .summary-card.warning {
+            background-color: #ffc107 !important;
+            color: #333 !important;
+        }
+        .summary-card.danger {
+            background-color: var(--danger-color);
+        }
+        .summary-card {
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
         .form-control:focus, .form-select:focus {
             box-shadow: none;
             border-color: var(--secondary-color);
@@ -323,21 +311,39 @@
     </style>
 </head>
 <body>
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div class="sidebar-header">
-            <img src="prominox.png" alt="TraçaProm Logo" class="img-fluid">
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar d-flex flex-column">
+            <div class="sidebar-header p-3 mb-2">
+                <img src="prominox.png" alt="Prominox" class="sidebar-logo">
+            </div>
+            <a href="login.html" class="nav-link">
+                <i class="fas fa-home"></i> Tableau de bord
+            </a>
+            <a href="module1.html" class="nav-link">
+                <i class="fas fa-boxes"></i> Lots MP
+            </a>
+            <a href="module2.html" class="nav-link">
+                <i class="fas fa-exchange-alt"></i> Mouvements MP
+            </a>
+            <a href="module3.html" class="nav-link active">
+                <i class="fas fa-clipboard-list"></i> OA/OF
+            </a>
+            <a href="module4.html" class="nav-link">
+                <i class="fas fa-chart-line"></i> KPI Dashboard
+            </a>
+            <a href="gestion_utilisateur.html" class="nav-link">
+                <i class="fas fa-users"></i> Gestion Utilisateurs
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-cog"></i> Paramètres
+            </a>
+            <a href="#" class="nav-link" id="logoutBtn">
+                <a href="#logout" class="nav-link" data-action="logout">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </a>
+            </a>
         </div>
-        <ul class="sidebar-menu">
-            <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
-            <li><a href="module1.html"><i class="fas fa-barcode"></i> Lots MP</a></li>
-            <li><a href="module2.html"><i class="fas fa-exchange-alt"></i> Mouvements</a></li>
-            <li class="active"><a href="#"><i class="fas fa-clipboard-list"></i> Ordres</a></li>
-            <li><a href="#"><i class="fas fa-chart-line"></i> KPI</a></li>
-            <li><a href="#"><i class="fas fa-cog"></i> Paramètres</a></li>
-            <li><a href="#"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
-        </ul>
-    </div>
 
     <!-- Main Content -->
     <div class="main-content">
@@ -356,28 +362,24 @@
                     <div class="summary-card primary">
                         <div class="summary-value" id="totalOA">0</div>
                         <div class="summary-label">Ordres d'achat</div>
-                        <i class="fas fa-shopping-cart summary-icon"></i>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="summary-card success">
                         <div class="summary-value" id="totalOF">0</div>
                         <div class="summary-label">Ordres de fabrication</div>
-                        <i class="fas fa-industry summary-icon"></i>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="summary-card warning">
                         <div class="summary-value" id="pendingOA">0</div>
                         <div class="summary-label">OA en attente</div>
-                        <i class="fas fa-clock summary-icon"></i>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="summary-card danger">
                         <div class="summary-value" id="missingMP">0</div>
                         <div class="summary-label">Références manquantes</div>
-                        <i class="fas fa-exclamation-triangle summary-icon"></i>
                     </div>
                 </div>
             </div>
@@ -428,7 +430,11 @@
                             <div class="row">
                                 <div class="col-md-4 mb-3">
                                     <label for="oaNumero" class="form-label">Numéro OA*</label>
-                                    <input type="text" class="form-control" id="oaNumero" required>
+                                    <input type="text" class="form-control" id="oaNumero" required readonly>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="oaCodeCommande" class="form-label">Code commande</label>
+                                    <input type="text" class="form-control" id="oaCodeCommande" required>
                                 </div>
                                 <div class="col-md-4 mb-3">
                                     <label for="oaFournisseur" class="form-label">Fournisseur*</label>
@@ -792,6 +798,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="auth.client.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
@@ -826,6 +833,7 @@
                 order: [[2, 'desc']],
                 columns: [
                     { data: 'numero' },
+                    { data: 'codeCommande', title: 'Code commande' },
                     { data: 'fournisseur' },
                     { 
                         data: 'date',
@@ -1332,6 +1340,7 @@
                     .then(data => {
                         oaTable.clear();
                         oaTable.rows.add(data).draw();
+                        updateSummary();
                     })
                     .catch(() => {
                         oaTable.clear().draw();
@@ -1344,6 +1353,7 @@
                     .then(data => {
                         ofTable.clear();
                         ofTable.rows.add(data).draw();
+                        updateSummary();
                     })
                     .catch(() => {
                         ofTable.clear().draw();
@@ -1353,6 +1363,7 @@
             function loadTrackingData() {
                 // Dans une application réelle, on ferait un appel fetch() au serveur
                 // Ici, on simule des données pour la démo
+                updateSummary();
                 
                 // Récupérer les données des OA et OF
                 const oaData = oaTable.data().toArray();
@@ -1422,17 +1433,13 @@
                 const oaData = oaTable.data().toArray();
                 const ofData = ofTable.data().toArray();
                 const trackingData = trackingTable.data().toArray();
-                
                 // Total OA
                 $('#totalOA').text(oaData.length);
-                
                 // Total OF
                 $('#totalOF').text(ofData.length);
-                
                 // OA en attente
                 const pendingOA = oaData.filter(oa => oa.statut === 'En attente').length;
                 $('#pendingOA').text(pendingOA);
-                
                 // Références manquantes
                 const missingMP = trackingData.filter(item => item.status === 'Manquant').length;
                 $('#missingMP').text(missingMP);
@@ -1453,6 +1460,7 @@
                 
                 const oaData = {
                     numero: $('#oaNumero').val(),
+                    codeCommande: $('#oaCodeCommande').val(),
                     fournisseur: $('#oaFournisseur').val(),
                     date: $('#oaDate').val(),
                     statut: $('#oaStatut').val(),
@@ -1474,6 +1482,7 @@
                         showNotification('Ordre d\'achat enregistré avec succès!', 'success');
                         loadOAData();
                         loadTrackingData();
+                        updateSummary();
                         $('#resetOaFormBtn').click();
                     } else {
                         showNotification(result.body.message || 'Erreur lors de l\'enregistrement OA', 'danger');
@@ -1519,6 +1528,7 @@
                         showNotification('Ordre de fabrication enregistré avec succès!', 'success');
                         loadOFData();
                         loadTrackingData();
+                        updateSummary();
                         $('#resetOfFormBtn').click();
                     } else {
                         showNotification(result.body.message || 'Erreur lors de l\'enregistrement OF', 'danger');
@@ -1792,33 +1802,43 @@
             
             $(document).on('click', '.delete-oa-btn', function() {
                 const oaId = $(this).data('id');
-                
                 if (confirm('Êtes-vous sûr de vouloir supprimer cet ordre d\'achat?')) {
-                    // Dans une application réelle, on ferait un appel fetch() DELETE au serveur
-                    console.log('Suppression de l\'OA avec ID:', oaId);
-                    
-                    // Simuler une suppression réussie
-                    showNotification('Ordre d\'achat supprimé avec succès!', 'success');
-                    
-                    // Recharger les données
-                    loadOAData();
-                    loadTrackingData();
+                    fetch('/api/ordres/oa/' + oaId, {
+                        method: 'DELETE',
+                        headers: { 'Content-Type': 'application/json' }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            showNotification('Ordre d\'achat supprimé avec succès!', 'success');
+                            loadOAData();
+                            loadTrackingData();
+                        } else {
+                            showNotification(data.message || 'Erreur lors de la suppression', 'danger');
+                        }
+                    })
+                    .catch(() => showNotification('Erreur réseau lors de la suppression', 'danger'));
                 }
             });
             
             $(document).on('click', '.delete-of-btn', function() {
                 const ofId = $(this).data('id');
-                
                 if (confirm('Êtes-vous sûr de vouloir supprimer cet ordre de fabrication?')) {
-                    // Dans une application réelle, on ferait un appel fetch() DELETE au serveur
-                    console.log('Suppression de l\'OF avec ID:', ofId);
-                    
-                    // Simuler une suppression réussie
-                    showNotification('Ordre de fabrication supprimé avec succès!', 'success');
-                    
-                    // Recharger les données
-                    loadOFData();
-                    loadTrackingData();
+                    fetch('/api/ordres/of/' + ofId, {
+                        method: 'DELETE',
+                        headers: { 'Content-Type': 'application/json' }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            showNotification('Ordre de fabrication supprimé avec succès!', 'success');
+                            loadOFData();
+                            loadTrackingData();
+                        } else {
+                            showNotification(data.message || 'Erreur lors de la suppression', 'danger');
+                        }
+                    })
+                    .catch(() => showNotification('Erreur réseau lors de la suppression', 'danger'));
                 }
             });
         });

@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "$2b$10$JpSwXkfkWaU9XKieJQbKq.CFKCG/6MO.EqZk4H0fPCRYvqmder2.C",
+    "role": "admin",
+    "isActive": true,
+    "lastLogin": "2025-08-23T14:08:13.905Z",
+    "updatedAt": "2025-08-23T14:08:13.906Z"
+  },
+  {
+    "id": 2,
+    "username": "superviseur",
+    "password": "$2b$10$NHRv1oTlJeANc1lN8aaq5uUEobrNzZzPEFvxY3ATTnMOCHw7IjB3q",
+    "role": "superviseur",
+    "isActive": true,
+    "lastLogin": "2025-08-09T23:28:46.271Z",
+    "updatedAt": "2025-08-09T23:28:46.272Z"
+  },
+  {
+    "id": 3,
+    "username": "operateur",
+    "password": "$2b$10$zKJnna4Gzrv4G4lLxSw/lemCKynMRaLOEJDgmJIzBOWG0s/7Cl11G",
+    "role": "operateur",
+    "isActive": true,
+    "lastLogin": "2025-08-21T23:38:21.993Z",
+    "updatedAt": "2025-08-21T23:38:21.995Z"
+  },
+  {
+    "id": 4,
+    "username": "Hassan",
+    "password": "$2b$10$cEls2U3QOaGmVk9nfrJ1C.xgMvB1UVc9g2C/6wp.CRz2.jnhXgscG",
+    "role": "admin",
+    "isActive": true,
+    "createdAt": "2025-08-10T18:57:19.909Z",
+    "lastLogin": "2025-08-22T23:30:24.084Z",
+    "updatedAt": "2025-08-22T23:30:24.085Z"
+  },
+  {
+    "id": 7,
+    "username": "mohemad",
+    "password": "$2b$10$eIBYa0zfKwlUqpc54oCM6u4IoPys1FW0OCTPMHXuSp90.w92K5QYO",
+    "role": "admin",
+    "isActive": false,
+    "createdAt": "2025-08-10T22:18:51.417Z",
+    "lastLogin": null
+  }
+]

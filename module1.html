@@ -7,35 +7,74 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <script src="auth.shared.js"></script>
+    <script src="auth.client.js"></script>
+    <script src="module.shared.js"></script>
     <style>
         :root {
             --primary-color: #2c3e50;
             --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
+            --danger-color: #e74c3c;
+            --success-color: #2ecc71;
         }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fa;
-            color: var(--dark-color);
-        }
-        
-        .navbar-brand img {
-            height: 40px;
-        }
-        
+
         .sidebar {
-            background-color: var(--primary-color);
-            color: white;
-            height: 100vh;
-            position: fixed;
             width: 250px;
-            transition: all 0.3s;
-            z-index: 1000;
+            background-color: #1a2634;
+            min-height: 100vh;
+            padding: 0;
+            color: white;
+            flex-shrink: 0;
         }
-        
+
+        .sidebar-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-logo {
+            height: 40px;
+            width: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .sidebar .nav-link {
+            color: #ffffff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 15px;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .sidebar .nav-link.active {
+            background-color: #3b82f6;
+            border-left-color: white;
+        }
+
+        .sidebar .nav-link i {
+            width: 20px;
+            text-align: center;
+            margin-right: 12px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content-header {
+            background-color: white;
+            padding: 20px 40px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .content-body {
+            padding: 30px 40px;
+        }
         .sidebar-header {
             padding: 20px;
             background-color: rgba(0, 0, 0, 0.2);
@@ -69,9 +108,13 @@
         }
         
         .main-content {
-            margin-left: 250px;
+            flex: 1;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
             padding: 20px;
-            transition: all 0.3s;
+            overflow-x: hidden;
         }
         
         .card {
@@ -208,21 +251,37 @@
     </style>
 </head>
 <body>
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div class="sidebar-header">
-            <img src="prominox.png" alt="TraçaProm Logo" class="img-fluid">
+    <div class="d-flex">
+            <!-- Sidebar -->
+            <div class="sidebar d-flex flex-column">
+                <div class="sidebar-header p-3 mb-2">
+                    <img src="prominox.png" alt="Prominox" class="sidebar-logo">
+                </div>
+                <a href="login.html" class="nav-link">
+                    <i class="fas fa-home"></i> Tableau de bord
+                </a>
+                <a href="module1.html" class="nav-link active">
+                    <i class="fas fa-boxes"></i> Lots MP
+                </a>
+                <a href="module2.html" class="nav-link">
+                    <i class="fas fa-exchange-alt"></i> Mouvements MP
+                </a>
+                <a href="module3.html" class="nav-link">
+                    <i class="fas fa-clipboard-list"></i> OA/OF
+                </a>
+                <a href="module4.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i> KPI Dashboard
+                </a>
+                <a href="gestion_utilisateur.html" class="nav-link">
+                    <i class="fas fa-users"></i> Gestion Utilisateurs
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-cog"></i> Paramètres
+                </a>
+                <a href="#logout" class="nav-link" data-action="logout">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </a>
         </div>
-        <ul class="sidebar-menu">
-            <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
-            <li class="active"><a href="#"><i class="fas fa-barcode"></i> Lots MP</a></li>
-            <li><a href="module2.html"><i class="fas fa-exchange-alt"></i> Mouvements</a></li>
-            <li><a href="module3.html"><i class="fas fa-clipboard-list"></i> Ordres</a></li>
-            <li><a href="module4.html"><i class="fas fa-chart-line"></i> KPI</a></li>
-            <li><a href="#"><i class="fas fa-cog"></i> Paramètres</a></li>
-            <li><a href="#"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
-        </ul>
-    </div>
 
     <!-- Main Content -->
     <div class="main-content">
@@ -381,6 +440,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="auth.client.js"></script>
+    <script src="module.client.js"></script>
     <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
     <script>

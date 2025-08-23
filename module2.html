@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,21 +8,24 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <script src="auth.shared.js"></script>
+    <script src="auth.client.js"></script>
+    <script src="module.shared.js"></script>
     <style>
         :root {
             --primary-color: #2c3e50;
             --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
-            --success-color: #2ecc71;
-            --warning-color: #f39c12;
             --danger-color: #e74c3c;
+            --success-color: #2ecc71;
+        body {
+            background-color: #f8f9fa;
+        }
         .summary-card {
             border-radius: 10px;
             padding: 15px;
             margin-bottom: 15px;
             color: white;
+            position: relative;
         }
         .summary-card.primary {
             background-color: var(--primary-color);
@@ -30,7 +34,8 @@
             background-color: var(--success-color);
         }
         .summary-card.warning {
-            background-color: var(--warning-color);
+            background-color: #ffc107;
+            color: #333;
         }
         .summary-card.danger {
             background-color: var(--danger-color);
@@ -43,33 +48,14 @@
             font-size: 0.9rem;
             opacity: 0.9;
         }
-        .summary-icon {
-            font-size: 2.5rem;
-            opacity: 0.2;
-            position: absolute;
-            right: 15px;
-            top: 15px;
-        }
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fa;
-            color: var(--dark-color);
-        }
-        
-        .navbar-brand img {
-            height: 40px;
-        }
         
         .sidebar {
-            background-color: var(--primary-color);
-            color: white;
-            height: 100vh;
-            position: fixed;
             width: 250px;
-            transition: all 0.3s;
-            z-index: 1000;
+            background-color: #1a2634;
+            min-height: 100vh;
+            padding: 0;
+            color: white;
+            flex-shrink: 0;
         }
         
         .sidebar-header {
@@ -77,42 +63,49 @@
             background-color: rgba(0, 0, 0, 0.2);
         }
         
-        .sidebar-menu {
-            padding: 0;
-            list-style: none;
-        }
-        
-        .sidebar-menu li {
-            padding: 10px 20px;
+        .sidebar-header {
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s;
         }
-        
-        .sidebar-menu li:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-        
-        .sidebar-menu li a {
-            color: white;
-            text-decoration: none;
+
+        .sidebar-logo {
+            height: 40px;
+            width: auto;
             display: block;
+            margin: 0 auto;
         }
-        
-        .sidebar-menu li i {
-            margin-right: 10px;
+
+        .sidebar .nav-link {
+            color: #ffffff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 15px;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .sidebar .nav-link.active {
+            background-color: #3b82f6;
+            border-left-color: white;
+        }
+
+        .sidebar .nav-link i {
             width: 20px;
             text-align: center;
+            margin-right: 12px;
+            font-size: 16px;
+            opacity: 0.9;
         }
-        
-        .sidebar-menu li.active {
-            background-color: rgba(52, 152, 219, 0.3);
-            border-left: 4px solid var(--secondary-color);
-        }
-        
+
         .main-content {
-            margin-left: 250px;
-            padding: 20px;
-            transition: all 0.3s;
+            flex: 1;
+            background-color: #f8f9fa;
+            min-height: 100vh;
         }
         
         .card {
@@ -249,21 +242,39 @@
     </style>
 </head>
 <body>
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div class="sidebar-header">
-            <img src="prominox.png" alt="TraçaProm Logo" class="img-fluid">
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar d-flex flex-column">
+            <div class="sidebar-header p-3 mb-2">
+                <img src="prominox.png" alt="Prominox" class="sidebar-logo">
+            </div>
+            <a href="login.html" class="nav-link">
+                <i class="fas fa-home"></i> Tableau de bord
+            </a>
+            <a href="module1.html" class="nav-link">
+                <i class="fas fa-boxes"></i> Lots MP
+            </a>
+            <a href="module2.html" class="nav-link active">
+                <i class="fas fa-exchange-alt"></i> Mouvements MP
+            </a>
+            <a href="module3.html" class="nav-link">
+                <i class="fas fa-clipboard-list"></i> OA/OF
+            </a>
+            <a href="module4.html" class="nav-link">
+                <i class="fas fa-chart-line"></i> KPI Dashboard
+            </a>
+            <a href="gestion_utilisateur.html" class="nav-link">
+                <i class="fas fa-users"></i> Gestion Utilisateurs
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-cog"></i> Paramètres
+            </a>
+            <a href="#" class="nav-link" id="logoutBtn">
+                <a href="#logout" class="nav-link" data-action="logout">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </a>
+            </a>
         </div>
-        <ul class="sidebar-menu">
-            <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
-            <li><a href="module1.html"><i class="fas fa-barcode"></i> Lots MP</a></li>
-            <li class="active"><a href="#"><i class="fas fa-exchange-alt"></i> Mouvements</a></li>
-            <li><a href="#"><i class="fas fa-clipboard-list"></i> Ordres</a></li>
-            <li><a href="#"><i class="fas fa-chart-line"></i> KPI</a></li>
-            <li><a href="#"><i class="fas fa-cog"></i> Paramètres</a></li>
-            <li><a href="#"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
-        </ul>
-    </div>
 
     <!-- Main Content -->
     <div class="main-content">
@@ -282,28 +293,24 @@
                     <div class="summary-card primary">
                         <div class="summary-value" id="totalMovements">0</div>
                         <div class="summary-label">Mouvements total</div>
-                        <i class="fas fa-exchange-alt summary-icon"></i>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="summary-card success">
                         <div class="summary-value" id="todayMovements">0</div>
                         <div class="summary-label">Aujourd'hui</div>
-                        <i class="fas fa-calendar-day summary-icon"></i>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="summary-card warning">
                         <div class="summary-value" id="monthMovements">0</div>
                         <div class="summary-label">Ce mois</div>
-                        <i class="fas fa-calendar-alt summary-icon"></i>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="summary-card danger">
                         <div class="summary-value" id="pendingLots">0</div>
                         <div class="summary-label">Lots épuisés</div>
-                        <i class="fas fa-exclamation-triangle summary-icon"></i>
                     </div>
                 </div>
             </div>
@@ -441,6 +448,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="auth.client.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
@@ -505,6 +513,33 @@
                 });
             }
             
+            // Fonction pour mettre à jour les statistiques
+            function updateStats(movements, lots) {
+                // Total mouvements
+                $('#totalMovements').text(movements.length);
+                // Aujourd'hui
+                const today = new Date();
+                today.setHours(0,0,0,0);
+                const todayCount = movements.filter(m => {
+                    const d = new Date(m.dateMouvement);
+                    return d >= today;
+                }).length;
+                $('#todayMovements').text(todayCount);
+                // Ce mois
+                const month = today.getMonth();
+                const year = today.getFullYear();
+                const monthCount = movements.filter(m => {
+                    const d = new Date(m.dateMouvement);
+                    return d.getMonth() === month && d.getFullYear() === year;
+                }).length;
+                $('#monthMovements').text(monthCount);
+                // Lots épuisés
+                if (lots) {
+                    const pendingLots = lots.filter(lot => parseFloat(lot.quantite) <= 0).length;
+                    $('#pendingLots').text(pendingLots);
+                }
+            }
+
             // Fonction pour charger les mouvements
             function loadMovementsData() {
                 $.get('/api/mouvements', function(movements) {
@@ -525,6 +560,10 @@
                                 <i class="fas fa-trash"></i>
                             </button>`
                         ]).draw(false);
+                    });
+                    // Charger les lots pour mettre à jour les stats
+                    $.get('/api/lots', function(lots) {
+                        updateStats(movements, lots);
                     });
                 }).fail(function() {
                     showNotification('Erreur lors du chargement des mouvements', 'danger');

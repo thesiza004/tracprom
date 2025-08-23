@@ -2,14 +2,14 @@
   {
     "id": "jesa_454",
     "type": "Aluminium",
-    "quantite": "55",
+    "quantite": "0",
     "commande": "67_678",
     "dateReception": "2025-08-14",
     "fournisseur": "Fournisseur B",
     "qualite": "En attente",
     "commentaires": "dfghjkl;'",
     "createdAt": "2025-08-07T20:15:54.051Z",
-    "updatedAt": "2025-08-08T09:28:03.643Z"
+    "updatedAt": "2025-08-22T22:16:38.630Z"
   },
   {
     "id": "cass568",
@@ -62,14 +62,14 @@
   {
     "id": "yyy",
     "type": "Aluminium",
-    "quantite": "1221",
+    "quantite": "1131",
     "commande": "456789",
     "dateReception": "2025-08-07",
     "fournisseur": "Fournisseur B",
     "qualite": "Conforme",
     "commentaires": "",
     "createdAt": "2025-08-07T22:49:40.305Z",
-    "updatedAt": "2025-08-07T22:49:40.305Z"
+    "updatedAt": "2025-08-22T22:16:05.631Z"
   },
   {
     "id": "JESA_899",

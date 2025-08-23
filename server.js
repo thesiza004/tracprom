@@ -6,71 +6,98 @@ const bodyParser = require('body-parser');
 const morgan = require('morgan');
 const { v4: uuidv4 } = require('uuid');
 
+// Auth & Role middlewares
+const { authenticateJWT } = require('./auth');
+const { getUserInfo, isAdmin, isSuperviseur } = require('./role');
+
 const app = express();
 const PORT = 3000;
+const HOST = '0.0.0.0';
 const LOTS_FILE = path.join(__dirname, 'lots.json');
 const MOUVEMENTS_FILE = path.join(__dirname, 'mouvements.json');
 
-// Intégration du module3 (ordres OA/OF)
-const ordresRouter = require('./module3');
-app.use('/api/ordres', ordresRouter);
-
-// Intégration du module4 (KPI)
-const kpiRouter = require('./module4');
-app.use('/api/kpi', kpiRouter);
-
-// Middleware
+// Middleware de base
 app.use(cors({
     origin: '*',
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
-app.use(bodyParser.json());
 app.use(morgan('dev'));
-app.use(express.static(__dirname));
-
-// Middleware pour parser le JSON et les données urlencoded
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(bodyParser.json());
 
-// Routes pour les mouvements
+// Import routers
+const loginRouter = require('./login');
+const usersRouter = require('./gestion_utilisateur_api');
+const ordresRouter = require('./module3');
+const kpiRouter = require('./module4');
 const mouvementsRouter = require('./module2');
+
+// API routes
+app.get('/', (req, res) => {
+    res.redirect('/login.html');
+});
+
+app.post('/api/logout', authenticateJWT, (req, res) => {
+    res.json({ 
+        success: true,
+        message: 'Déconnexion réussie'
+    });
+});
+
+app.get('/api/me', authenticateJWT, getUserInfo, (req, res) => {
+    res.json({
+        success: true,
+        user: req.currentUser
+    });
+});
+
+// Mount routers
+app.use('/', loginRouter);
+app.use('/api/users', usersRouter);
+app.use('/api/ordres', ordresRouter);
+app.use('/api/kpi', kpiRouter);
 app.use('/api/mouvements', mouvementsRouter);
 
-// Initialiser les fichiers JSON si nécessaire
-try {
-    if (!fs.existsSync(LOTS_FILE)) {
-        fs.writeFileSync(LOTS_FILE, JSON.stringify([], null, 2));
-        console.log('Fichier lots.json créé');
-    }
-    if (!fs.existsSync(MOUVEMENTS_FILE)) {
-        fs.writeFileSync(MOUVEMENTS_FILE, JSON.stringify([], null, 2));
-        console.log('Fichier mouvements.json créé');
-    }
-} catch (err) {
-    console.error('Erreur lors de l\'initialisation des fichiers:', err);
-    process.exit(1);
-}
-
-// Fonctions utilitaires
-function readData(filePath) {
+// Helper functions
+function readData(file) {
     try {
-        const data = fs.readFileSync(filePath, 'utf8');
+        const data = fs.readFileSync(file, 'utf8');
         return JSON.parse(data);
     } catch (err) {
-        console.error('Erreur de lecture du fichier:', err);
+        console.error(`Error reading ${file}:`, err);
+        return [];
+    }
+}
+
+function writeData(file, data) {
+    try {
+        fs.writeFileSync(file, JSON.stringify(data, null, 2));
+    } catch (err) {
+        console.error(`Error writing to ${file}:`, err);
         throw err;
     }
 }
 
-function writeData(filePath, data) {
-    try {
-        fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
-        return true;
-    } catch (err) {
-        console.error('Erreur d\'écriture dans le fichier:', err);
-        throw err;
-    }
+// Serve static files
+app.use(express.static(__dirname, {
+    index: false  // Disable automatic index.html
+}));
+
+// Initialize files
+try {
+    const USERS_FILE = path.join(__dirname, 'users.json');
+    const files = [LOTS_FILE, MOUVEMENTS_FILE, USERS_FILE];
+    files.forEach(file => {
+        if (!fs.existsSync(file)) {
+            fs.writeFileSync(file, '[]', 'utf8');
+            console.log(`File created: ${path.basename(file)}`);
+        }
+    });
+} catch (err) {
+    console.error('Error initializing files:', err);
+    process.exit(1);
 }
 
 // Validation des données d'un mouvement
@@ -180,6 +207,6 @@ app.get('/api/lots/alerts', (req, res) => {
 // Les routes pour les mouvements ont été déplacées vers module2.js
 
 // Démarrer le serveur
-app.listen(PORT, () => {
-    console.log(`Serveur démarré sur http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+    console.log(`Serveur démarré sur http://${HOST}:${PORT}`);
 });

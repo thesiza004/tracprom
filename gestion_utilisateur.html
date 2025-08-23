@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Utilisateurs - TraçaProm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="auth.shared.js"></script>
+    <script src="module.shared.js"></script>
+    <script src="user_api_client.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --danger-color: #e74c3c;
+            --success-color: #2ecc71;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #1a2634;
+            min-height: 100vh;
+            padding: 0;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-logo {
+            height: 40px;
+            width: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .sidebar .nav-link {
+            color: #ffffff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 15px;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .sidebar .nav-link.active {
+            background-color: #3b82f6;
+            border-left-color: white;
+        }
+
+        .sidebar .nav-link i {
+            width: 20px;
+            text-align: center;
+            margin-right: 12px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .sidebar .nav-link.logout {
+            margin-top: auto;
+            background-color: #1e2a3e;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .main-content {
+            flex: 1;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .content-header {
+            background-color: white;
+            padding: 20px 40px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .content-body {
+            padding: 30px 40px;
+        }
+        
+        .user-card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .user-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .role-badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        
+        .role-admin {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .role-superviseur {
+            background-color: #fd7e14;
+            color: white;
+        }
+        
+        .role-operateur {
+            background-color: #0d6efd;
+            color: white;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-active {
+            background-color: #2ecc71;
+        }
+        
+        .status-inactive {
+            background-color: #95a5a6;
+        }
+        
+        .status-offline {
+            background-color: #e74c3c;
+        }
+        .role-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .role-admin {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .role-superviseur {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: #f39c12;
+        }
+        
+        .role-operateur {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary-color);
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        
+        .online {
+            background-color: var(--success-color);
+        }
+        
+        .offline {
+            background-color: #95a5a6;
+        }
+        
+        .recent {
+            background-color: #f1c40f;
+        }
+        
+        .action-btn {
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 3px;
+        }
+        
+        #userFormModal .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+        }
+    </style>
+    <style>
+        /* Styles pour le formulaire utilisateur */
+        .form-password-group {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6c757d;
+            border: none;
+            background: none;
+            padding: 0;
+            outline: none;
+        }
+
+        .toggle-password:hover {
+            color: #495057;
+        }
+
+        .password-strength {
+            margin-top: 0.5rem;
+        }
+
+        meter {
+            width: 100%;
+            height: 0.5rem;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        /* Styles de la jauge de force du mot de passe */
+        meter::-webkit-meter-bar {
+            background: #f2f2f2;
+            border: none;
+            border-radius: 3px;
+        }
+
+        meter::-webkit-meter-optimum-value {
+            background: linear-gradient(90deg, #28a745 0%, #34ce57 100%);
+        }
+
+        meter::-webkit-meter-suboptimum-value {
+            background: linear-gradient(90deg, #ffc107 0%, #ffce3a 100%);
+        }
+
+        meter::-webkit-meter-even-less-good-value {
+            background: linear-gradient(90deg, #dc3545 0%, #e4606d 100%);
+        }
+
+        /* Firefox */
+        meter::-moz-meter-bar {
+            border-radius: 3px;
+        }
+
+        meter:-moz-meter-optimum::-moz-meter-bar {
+            background: #28a745;
+        }
+
+        meter:-moz-meter-sub-optimum::-moz-meter-bar {
+            background: #ffc107;
+        }
+
+        meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+            background: #dc3545;
+        }
+
+        #password-strength-text {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.875rem;
+            transition: color 0.3s ease;
+        }
+
+        .invalid-feedback {
+            display: none;
+            color: #dc3545;
+            font-size: 80%;
+            margin-top: 0.25rem;
+        }
+
+        .was-validated .form-control:invalid ~ .invalid-feedback {
+            display: block;
+        }
+
+        .form-control.is-invalid {
+            border-color: #dc3545;
+            padding-right: calc(1.5em + 0.75rem);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(0.375em + 0.1875rem) center;
+            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        }
+
+        .form-control.is-invalid:focus {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+            <!-- Sidebar -->
+            <div class="sidebar d-flex flex-column">
+                <div class="sidebar-header p-3 mb-2">
+                    <img src="prominox.png" alt="Prominox" class="sidebar-logo">
+                </div>
+                <a href="login.html" class="nav-link">
+                    <i class="fas fa-home"></i> Tableau de bord
+                </a>
+                <a href="module1.html" class="nav-link">
+                    <i class="fas fa-boxes"></i> Lots MP
+                </a>
+                <a href="module2.html" class="nav-link">
+                    <i class="fas fa-exchange-alt"></i> Mouvements MP
+                </a>
+                <a href="module3.html" class="nav-link">
+                    <i class="fas fa-clipboard-list"></i> OA/OF
+                </a>
+                <a href="module4.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i> KPI Dashboard
+                </a>
+                <a href="gestion_utilisateur.html" class="nav-link active">
+                    <i class="fas fa-users"></i> Gestion Utilisateurs
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-cog"></i> Paramètres
+                </a>
+                <a href="#" class="nav-link logout-button">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </a>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <div class="content-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="h2 mb-0">
+                            <i class="fas fa-users me-2"></i>
+                            Gestion des Utilisateurs
+                        </h1>
+                    </div>
+                </div>
+                
+                <div class="content-body">
+                
+                <!-- Statistiques -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card text-white bg-primary">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Utilisateurs Totaux</h6>
+                                        <h3 class="card-text" id="totalUsers">0</h3>
+                                    </div>
+                                    <i class="fas fa-users fa-3x opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-white bg-success">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Utilisateurs Actifs</h6>
+                                        <h3 class="card-text" id="activeUsers">0</h3>
+                                    </div>
+                                    <i class="fas fa-user-check fa-3x opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-white bg-warning">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Dernière Activité</h6>
+                                        <h3 class="card-text" id="lastActivity">-</h3>
+                                    </div>
+                                    <i class="fas fa-clock fa-3x opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tableau des utilisateurs -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="mb-0">Liste des Utilisateurs</h5>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
+                                    <i class="fas fa-plus"></i> Ajouter un utilisateur
+                                </button>
+                                <div class="input-group" style="width: 300px;">
+                                    <input type="text" class="form-control" placeholder="Rechercher..." id="searchInput">
+                                    <button class="btn btn-outline-secondary" type="button">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Nom</th>
+                                        <th>Rôle</th>
+                                        <th>Statut</th>
+                                        <th>Dernière Connexion</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <!-- Les utilisateurs seront chargés ici -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Modal pour ajouter/modifier un utilisateur -->
+    <div class="modal fade" id="addUserModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Ajouter un Utilisateur</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="userForm">
+                        <input type="hidden" id="userId">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Nom d'utilisateur</label>
+                            <input type="text" class="form-control" id="username" required minlength="3">
+                            <div class="invalid-feedback">
+                                Ce nom d'utilisateur existe déjà
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Mot de passe</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="password" required minlength="8"
+                                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                                    title="Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial">
+                                <button class="btn btn-outline-secondary toggle-password" type="button">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength mt-2">
+                                <meter id="password-strength-meter" min="0" max="4" low="2" high="3" optimum="4"></meter>
+                                <small id="password-strength-text" class="form-text"></small>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="confirmPassword" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback">
+                                Les mots de passe ne correspondent pas
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="role" class="form-label">Rôle</label>
+                            <select class="form-select" id="role" required>
+                                <option value="">Sélectionner un rôle</option>
+                                <option value="admin">Administrateur</option>
+                                <option value="superviseur">Superviseur</option>
+                                <option value="operateur">Opérateur</option>
+                            </select>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="isActive">
+                            <label class="form-check-label" for="isActive">Compte actif</label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" id="saveUserBtn">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de confirmation de suppression -->
+    <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Confirmer la suppression</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Êtes-vous sûr de vouloir supprimer cet utilisateur ? Cette action est irréversible.</p>
+                    <p class="fw-bold" id="userToDelete"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Supprimer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="auth.client.js"></script>
+    <script src="gestion_utilisateur.js"></script>
+    <script>
+        // Gestion du basculement de la visibilité des mots de passe
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const input = this.previousElementSibling;
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+                this.querySelector('i').className = `fas fa-${type === 'password' ? 'eye' : 'eye-slash'}`;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -18,5 +18,25 @@
     ],
     "createdAt": "2025-08-08T19:31:27.218Z",
     "updatedAt": "2025-08-08T19:31:27.218Z"
+  },
+  {
+    "id": "5f2b7d47-9143-40f2-bb3a-2a2d1e6a2c76",
+    "numero": "OF-1190",
+    "client": "Client B",
+    "date": "2025-08-22",
+    "statut": "En attente",
+    "priorite": "Normale",
+    "dateLivraison": "2025-08-31",
+    "commentaires": "",
+    "items": [
+      {
+        "reference": "ACIER-001",
+        "quantite": "90",
+        "unite": "kg",
+        "commande": "90"
+      }
+    ],
+    "createdAt": "2025-08-22T23:30:07.513Z",
+    "updatedAt": "2025-08-22T23:30:07.513Z"
   }
 ]
