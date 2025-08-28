@@ -5,8 +5,8 @@
     "password": "$2b$10$JpSwXkfkWaU9XKieJQbKq.CFKCG/6MO.EqZk4H0fPCRYvqmder2.C",
     "role": "admin",
     "isActive": true,
-    "lastLogin": "2025-08-23T14:08:13.905Z",
-    "updatedAt": "2025-08-23T14:08:13.906Z"
+    "lastLogin": "2025-08-25T07:01:59.537Z",
+    "updatedAt": "2025-08-25T07:01:59.542Z"
   },
   {
     "id": 2,
@@ -23,8 +23,8 @@
     "password": "$2b$10$zKJnna4Gzrv4G4lLxSw/lemCKynMRaLOEJDgmJIzBOWG0s/7Cl11G",
     "role": "operateur",
     "isActive": true,
-    "lastLogin": "2025-08-21T23:38:21.993Z",
-    "updatedAt": "2025-08-21T23:38:21.995Z"
+    "lastLogin": "2025-08-25T07:13:37.939Z",
+    "updatedAt": "2025-08-25T07:13:37.940Z"
   },
   {
     "id": 4,
@@ -33,8 +33,8 @@
     "role": "admin",
     "isActive": true,
     "createdAt": "2025-08-10T18:57:19.909Z",
-    "lastLogin": "2025-08-22T23:30:24.084Z",
-    "updatedAt": "2025-08-22T23:30:24.085Z"
+    "lastLogin": "2025-08-27T13:24:07.392Z",
+    "updatedAt": "2025-08-27T13:24:07.393Z"
   },
   {
     "id": 7,

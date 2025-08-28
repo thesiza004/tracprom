@@ -400,9 +400,6 @@
                         <button class="btn btn-primary" id="newOABtn">
                             <i class="fas fa-shopping-cart me-2"></i>Nouvel OA
                         </button>
-                        <button class="btn btn-primary" id="newOFBtn">
-                            <i class="fas fa-industry me-2"></i>Nouvel OF
-                        </button>
                     </div>
                 </div>
             </div>
@@ -411,9 +408,6 @@
             <ul class="nav nav-tabs" id="ordersTab" role="tablist">
                 <li class="nav-item" role="presentation">
                     <button class="nav-link active" id="oa-tab" data-bs-toggle="tab" data-bs-target="#oa-tab-pane" type="button" role="tab">Ordres d'achat</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="of-tab" data-bs-toggle="tab" data-bs-target="#of-tab-pane" type="button" role="tab">Ordres de fabrication</button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link" id="tracking-tab" data-bs-toggle="tab" data-bs-target="#tracking-tab-pane" type="button" role="tab">Suivi OA/OF</button>
@@ -573,154 +567,6 @@
                     </div>
                 </div>
                 
-                <!-- OF Tab -->
-                <div class="tab-pane fade" id="of-tab-pane" role="tabpanel" aria-labelledby="of-tab">
-                    <!-- OF Form Section -->
-                    <div class="form-section fade-in" id="ofFormSection">
-                        <h4 class="mb-4"><i class="fas fa-industry me-2"></i>Saisie d'un nouvel ordre de fabrication</h4>
-                        <form id="ofForm">
-                            <div class="row">
-                                <div class="col-md-4 mb-3">
-                                    <label for="ofNumero" class="form-label">Numéro OF*</label>
-                                    <input type="text" class="form-control" id="ofNumero" required>
-                                </div>
-                                <div class="col-md-4 mb-3">
-                                    <label for="ofClient" class="form-label">Client*</label>
-                                    <select class="form-select" id="ofClient" required>
-                                        <option value="" selected disabled>Sélectionnez un client</option>
-                                        <option value="Client A">Client A</option>
-                                        <option value="Client B">Client B</option>
-                                        <option value="Client C">Client C</option>
-                                        <option value="Autre">Autre</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-4 mb-3">
-                                    <label for="ofDate" class="form-label">Date commande*</label>
-                                    <input type="date" class="form-control" id="ofDate" required>
-                                </div>
-                            </div>
-                            
-                            <div class="row">
-                                <div class="col-md-4 mb-3">
-                                    <label for="ofStatut" class="form-label">Statut*</label>
-                                    <select class="form-select" id="ofStatut" required>
-                                        <option value="En attente" selected>En attente</option>
-                                        <option value="Planifié">Planifié</option>
-                                        <option value="En cours">En cours</option>
-                                        <option value="Terminé">Terminé</option>
-                                        <option value="Annulé">Annulé</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-4 mb-3">
-                                    <label for="ofDateLivraison" class="form-label">Date livraison prévue</label>
-                                    <input type="date" class="form-control" id="ofDateLivraison">
-                                </div>
-                                <div class="col-md-4 mb-3">
-                                    <label for="ofPriorite" class="form-label">Priorité</label>
-                                    <select class="form-select" id="ofPriorite">
-                                        <option value="Normale" selected>Normale</option>
-                                        <option value="Haute">Haute</option>
-                                        <option value="Urgente">Urgente</option>
-                                    </select>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label for="ofCommentaires" class="form-label">Commentaires</label>
-                                <textarea class="form-control" id="ofCommentaires" rows="2" placeholder="Informations supplémentaires..."></textarea>
-                            </div>
-                            
-                            <h5 class="mt-4 mb-3"><i class="fas fa-boxes me-2"></i>Articles à fabriquer</h5>
-                            <div id="ofItemsContainer">
-                                <div class="order-item" data-item-index="0">
-                                    <div class="order-item-header">
-                                        <div class="order-item-title">Article #1</div>
-                                        <button type="button" class="btn btn-sm btn-outline-danger remove-item-btn" data-item-index="0">
-                                            <i class="fas fa-times"></i>
-                                        </button>
-                                    </div>
-                                    <div class="order-item-details">
-                                        <div class="row">
-                                            <div class="col-md-4 mb-2">
-                                                <label class="form-label">Référence MP*</label>
-                                                <select class="form-select of-ref" required>
-                                                    <option value="" selected disabled>Sélectionnez une référence</option>
-                                                    <option value="ACIER-001">ACIER-001</option>
-                                                    <option value="ACIER-002">ACIER-002</option>
-                                                    <option value="ALU-001">ALU-001</option>
-                                                    <option value="CUIVRE-001">CUIVRE-001</option>
-                                                </select>
-                                            </div>
-                                            <div class="col-md-3 mb-2">
-                                                <label class="form-label">Quantité*</label>
-                                                <input type="number" class="form-control of-qte" min="0.01" step="0.01" required>
-                                            </div>
-                                            <div class="col-md-3 mb-2">
-                                                <label class="form-label">Unité*</label>
-                                                <select class="form-select of-unite" required>
-                                                    <option value="kg" selected>kg</option>
-                                                    <option value="m">m</option>
-                                                    <option value="unité">unité</option>
-                                                </select>
-                                            </div>
-                                            <div class="col-md-2 mb-2">
-                                                <label class="form-label">N° Commande</label>
-                                                <input type="text" class="form-control of-commande">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="text-end mt-3">
-                                <button type="button" class="btn btn-outline-secondary me-2" id="addOfItemBtn">
-                                    <i class="fas fa-plus me-1"></i>Ajouter un article
-                                </button>
-                            </div>
-                            
-                            <div class="text-end mt-4">
-                                <button type="button" class="btn btn-outline-secondary me-2" id="resetOfFormBtn">
-                                    <i class="fas fa-undo me-1"></i>Réinitialiser
-                                </button>
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-save me-1"></i>Enregistrer OF
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                    
-                    <!-- OF Table Section -->
-                    <div class="card fade-in">
-                        <div class="card-header">
-                            <h5 class="mb-0"><i class="fas fa-table me-2"></i>Historique des ordres de fabrication</h5>
-                            <div class="search-box">
-                                <i class="fas fa-search"></i>
-                                <input type="text" class="form-control" id="ofSearchInput" placeholder="Rechercher...">
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-hover" id="ofTable">
-                                    <thead>
-                                        <tr>
-                                            <th>N° OF</th>
-                                            <th>Client</th>
-                                            <th>Date</th>
-                                            <th>Statut</th>
-                                            <th>Articles</th>
-                                            <th>Quantité totale</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <!-- Les données seront chargées dynamiquement -->
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
                 <!-- Tracking Tab -->
                 <div class="tab-pane fade" id="tracking-tab-pane" role="tabpanel" aria-labelledby="tracking-tab">
                     <div class="card fade-in">
@@ -779,24 +625,6 @@
         </div>
     </div>
 
-    <!-- OF Details Modal -->
-    <div class="modal fade" id="ofDetailsModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Détails de l'ordre de fabrication</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body" id="ofDetailsContent">
-                    <!-- Les détails seront chargés dynamiquement -->
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="auth.client.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -832,118 +660,55 @@
                 autoWidth: false,
                 order: [[2, 'desc']],
                 columns: [
-                    { data: 'numero' },
+                    { data: 'numero', title: 'N° OA' },
                     { data: 'codeCommande', title: 'Code commande' },
-                    { data: 'fournisseur' },
                     { 
                         data: 'date',
+                        title: 'Date',
                         render: function(data) {
                             return new Date(data).toLocaleDateString();
                         }
                     },
                     { 
                         data: 'statut',
+                        title: 'Statut',
                         render: function(data) {
                             let badgeClass = 'badge-secondary';
+                            let style = '';
                             if (data === 'Confirmé') badgeClass = 'badge-primary';
-                            if (data === 'Livré partiel') badgeClass = 'badge-warning';
-                            if (data === 'Livré complet') badgeClass = 'badge-success';
+                            if (data === 'Partiellement livré') { badgeClass = 'bg-warning'; style = 'color: #212529;'; }
+                            if (data === 'Livré') badgeClass = 'badge-success';
                             if (data === 'Annulé') badgeClass = 'badge-danger';
-                            return `<span class="badge ${badgeClass}">${data}</span>`;
+                            if (data === 'En attente') { badgeClass = 'bg-white border border-secondary'; style = 'color: #212529;'; }
+                            return `<span class="badge ${badgeClass}" style="${style}">${data}</span>`;
                         }
                     },
                     { 
                         data: 'items',
+                        title: 'Articles',
                         render: function(data) {
-                            return data.length;
+                            return data.map(item => item.reference).join(', ');
                         }
                     },
                     { 
                         data: 'items',
+                        title: 'Quantité totale',
                         render: function(data) {
+                            if (!data.length) return '';
                             const total = data.reduce((sum, item) => sum + parseFloat(item.quantite), 0);
-                            return total.toFixed(2) + ' kg';
+                            const unite = data[0].unite || '';
+                            return total.toFixed(2) + ' ' + unite;
                         }
                     },
                     {
                         data: 'id',
+                        title: 'Actions',
                         render: function(data) {
                             return `
                                 <button class="btn btn-sm btn-outline-primary view-oa-btn" data-id="${data}">
                                     <i class="fas fa-eye"></i>
                                 </button>
                                 <button class="btn btn-sm btn-outline-danger delete-oa-btn" data-id="${data}">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            `;
-                        },
-                        orderable: false
-                    }
-                ]
-            });
-            
-            const ofTable = $('#ofTable').DataTable({
-                language: {
-                    emptyTable: "Aucune donnée disponible dans le tableau",
-                    info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
-                    infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
-                    infoFiltered: "(filtré de _MAX_ entrées au total)",
-                    lengthMenu: "Afficher _MENU_ entrées",
-                    loadingRecords: "Chargement...",
-                    processing: "Traitement...",
-                    search: "Rechercher:",
-                    zeroRecords: "Aucun enregistrement correspondant trouvé",
-                    paginate: {
-                        first: "Premier",
-                        last: "Dernier",
-                        next: "Suivant",
-                        previous: "Précédent"
-                    }
-                },
-                responsive: true,
-                autoWidth: false,
-                order: [[2, 'desc']],
-                columns: [
-                    { data: 'numero' },
-                    { data: 'client' },
-                    { 
-                        data: 'date',
-                        render: function(data) {
-                            return new Date(data).toLocaleDateString();
-                        }
-                    },
-                    { 
-                        data: 'statut',
-                        render: function(data) {
-                            let badgeClass = 'badge-secondary';
-                            if (data === 'Planifié') badgeClass = 'badge-primary';
-                            if (data === 'En cours') badgeClass = 'badge-warning';
-                            if (data === 'Terminé') badgeClass = 'badge-success';
-                            if (data === 'Annulé') badgeClass = 'badge-danger';
-                            return `<span class="badge ${badgeClass}">${data}</span>`;
-                        }
-                    },
-                    { 
-                        data: 'items',
-                        render: function(data) {
-                            return data.length;
-                        }
-                    },
-                    { 
-                        data: 'items',
-                        render: function(data) {
-                            const total = data.reduce((sum, item) => sum + parseFloat(item.quantite), 0);
-                            return total.toFixed(2) + ' kg';
-                        }
-                    },
-                    {
-                        data: 'id',
-                        render: function(data) {
-                            return `
-                                <button class="btn btn-sm btn-outline-primary view-of-btn" data-id="${data}">
-                                    <i class="fas fa-eye"></i>
-                                </button>
-                                <button class="btn btn-sm btn-outline-danger delete-of-btn" data-id="${data}">
                                     <i class="fas fa-trash"></i>
                                 </button>
                             `;
@@ -1036,30 +801,18 @@
                 oaTable.search(this.value).draw();
             });
             
-            $('#ofSearchInput').keyup(function() {
-                ofTable.search(this.value).draw();
-            });
-            
             // Initialisation des formulaires
             initForms();
             
             // Charger les données initiales
             loadOAData();
-            loadOFData();
             loadTrackingData();
             updateSummary();
             
             // Gestion des événements
             $('#newOABtn').click(function() {
                 $('#oaFormSection').removeClass('d-none');
-                $('#ofFormSection').addClass('d-none');
                 $('#ordersTab a[href="#oa-tab-pane"]').tab('show');
-            });
-            
-            $('#newOFBtn').click(function() {
-                $('#ofFormSection').removeClass('d-none');
-                $('#oaFormSection').addClass('d-none');
-                $('#ordersTab a[href="#of-tab-pane"]').tab('show');
             });
             
             $('#refreshTrackingBtn').click(function() {
@@ -1071,16 +824,10 @@
                 // Définir la date du jour par défaut
                 const today = new Date().toISOString().split('T')[0];
                 $('#oaDate').val(today);
-                $('#ofDate').val(today);
                 
                 // Générer un numéro d'OA aléatoire
                 if (!$('#oaNumero').val()) {
                     $('#oaNumero').val('OA-' + Math.floor(1000 + Math.random() * 9000));
-                }
-                
-                // Générer un numéro d'OF aléatoire
-                if (!$('#ofNumero').val()) {
-                    $('#ofNumero').val('OF-' + Math.floor(1000 + Math.random() * 9000));
                 }
                 
                 // Ajouter un article OA
@@ -1130,64 +877,13 @@
                     $('#oaItemsContainer').append(newItem);
                 });
                 
-                // Ajouter un article OF
-                let ofItemCount = 1;
-                $('#addOfItemBtn').click(function() {
-                    ofItemCount++;
-                    const newItem = `
-                        <div class="order-item" data-item-index="${ofItemCount - 1}">
-                            <div class="order-item-header">
-                                <div class="order-item-title">Article #${ofItemCount}</div>
-                                <button type="button" class="btn btn-sm btn-outline-danger remove-item-btn" data-item-index="${ofItemCount - 1}">
-                                    <i class="fas fa-times"></i>
-                                </button>
-                            </div>
-                            <div class="order-item-details">
-                                <div class="row">
-                                    <div class="col-md-4 mb-2">
-                                        <label class="form-label">Référence MP*</label>
-                                        <select class="form-select of-ref" required>
-                                            <option value="" selected disabled>Sélectionnez une référence</option>
-                                            <option value="ACIER-001">ACIER-001</option>
-                                            <option value="ACIER-002">ACIER-002</option>
-                                            <option value="ALU-001">ALU-001</option>
-                                            <option value="CUIVRE-001">CUIVRE-001</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-3 mb-2">
-                                        <label class="form-label">Quantité*</label>
-                                        <input type="number" class="form-control of-qte" min="0.01" step="0.01" required>
-                                    </div>
-                                    <div class="col-md-3 mb-2">
-                                        <label class="form-label">Unité*</label>
-                                        <select class="form-select of-unite" required>
-                                            <option value="kg" selected>kg</option>
-                                            <option value="m">m</option>
-                                            <option value="unité">unité</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-2 mb-2">
-                                        <label class="form-label">N° Commande</label>
-                                        <input type="text" class="form-control of-commande">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                    $('#ofItemsContainer').append(newItem);
-                });
-                
                 // Supprimer un article
                 $(document).on('click', '.remove-item-btn', function() {
                     const index = $(this).data('item-index');
                     $(`[data-item-index="${index}"]`).remove();
                     
                     // Renumérotation des articles restants
-                    if ($(this).hasClass('oa-ref')) {
-                        renumberOaItems();
-                    } else {
-                        renumberOfItems();
-                    }
+                    renumberOaItems();
                 });
                 
                 // Réinitialiser le formulaire OA
@@ -1236,62 +932,10 @@
                     oaItemCount = 1;
                 });
                 
-                // Réinitialiser le formulaire OF
-                $('#resetOfFormBtn').click(function() {
-                    $('#ofForm')[0].reset();
-                    $('#ofItemsContainer').html(`
-                        <div class="order-item" data-item-index="0">
-                            <div class="order-item-header">
-                                <div class="order-item-title">Article #1</div>
-                                <button type="button" class="btn btn-sm btn-outline-danger remove-item-btn" data-item-index="0">
-                                    <i class="fas fa-times"></i>
-                                </button>
-                            </div>
-                            <div class="order-item-details">
-                                <div class="row">
-                                    <div class="col-md-4 mb-2">
-                                        <label class="form-label">Référence MP*</label>
-                                        <select class="form-select of-ref" required>
-                                            <option value="" selected disabled>Sélectionnez une référence</option>
-                                            <option value="ACIER-001">ACIER-001</option>
-                                            <option value="ACIER-002">ACIER-002</option>
-                                            <option value="ALU-001">ALU-001</option>
-                                            <option value="CUIVRE-001">CUIVRE-001</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-3 mb-2">
-                                        <label class="form-label">Quantité*</label>
-                                        <input type="number" class="form-control of-qte" min="0.01" step="0.01" required>
-                                    </div>
-                                    <div class="col-md-3 mb-2">
-                                        <label class="form-label">Unité*</label>
-                                        <select class="form-select of-unite" required>
-                                            <option value="kg" selected>kg</option>
-                                            <option value="m">m</option>
-                                            <option value="unité">unité</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-2 mb-2">
-                                        <label class="form-label">N° Commande</label>
-                                        <input type="text" class="form-control of-commande">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `);
-                    ofItemCount = 1;
-                });
-                
                 // Soumission du formulaire OA
                 $('#oaForm').submit(function(e) {
                     e.preventDefault();
                     saveOA();
-                });
-                
-                // Soumission du formulaire OF
-                $('#ofForm').submit(function(e) {
-                    e.preventDefault();
-                    saveOF();
                 });
             }
             
@@ -1305,17 +949,6 @@
                     index++;
                 });
                 oaItemCount = index;
-            }
-            
-            function renumberOfItems() {
-                let index = 0;
-                $('.order-item', '#ofItemsContainer').each(function() {
-                    $(this).attr('data-item-index', index);
-                    $('.order-item-title', this).text('Article #' + (index + 1));
-                    $('.remove-item-btn', this).attr('data-item-index', index);
-                    index++;
-                });
-                ofItemCount = index;
             }
             
             function showNotification(message, type) {
@@ -1347,19 +980,6 @@
                     });
             }
             
-            function loadOFData() {
-                fetch('/api/ordres/of')
-                    .then(response => response.json())
-                    .then(data => {
-                        ofTable.clear();
-                        ofTable.rows.add(data).draw();
-                        updateSummary();
-                    })
-                    .catch(() => {
-                        ofTable.clear().draw();
-                    });
-            }
-            
             function loadTrackingData() {
                 // Dans une application réelle, on ferait un appel fetch() au serveur
                 // Ici, on simule des données pour la démo
@@ -1367,7 +987,6 @@
                 
                 // Récupérer les données des OA et OF
                 const oaData = oaTable.data().toArray();
-                const ofData = ofTable.data().toArray();
                 
                 // Calculer les totaux par référence
                 const references = {};
@@ -1388,23 +1007,7 @@
                     });
                 });
                 
-                // Parcourir les OF
-                ofData.forEach(of => {
-                    of.items.forEach(item => {
-                        if (!references[item.reference]) {
-                            references[item.reference] = {
-                                reference: item.reference,
-                                type: item.reference.startsWith('ACIER') ? 'Acier' : 
-                                      item.reference.startsWith('ALU') ? 'Aluminium' : 'Cuivre',
-                                totalOA: 0,
-                                totalOF: 0
-                            };
-                        }
-                        references[item.reference].totalOF += parseFloat(item.quantite);
-                    });
-                });
-                
-                // Calculer les différences et statuts
+                // Calculer les différences and statuts
                 const trackingData = Object.values(references).map(ref => {
                     const difference = ref.totalOA - ref.totalOF;
                     let status = 'OK';
@@ -1431,12 +1034,9 @@
             
             function updateSummary() {
                 const oaData = oaTable.data().toArray();
-                const ofData = ofTable.data().toArray();
                 const trackingData = trackingTable.data().toArray();
                 // Total OA
                 $('#totalOA').text(oaData.length);
-                // Total OF
-                $('#totalOF').text(ofData.length);
                 // OA en attente
                 const pendingOA = oaData.filter(oa => oa.statut === 'En attente').length;
                 $('#pendingOA').text(pendingOA);
@@ -1490,52 +1090,6 @@
                 })
                 .catch(err => {
                     showNotification('Erreur réseau lors de l\'enregistrement OA', 'danger');
-                });
-            }
-            
-            function saveOF() {
-                // Récupérer les données du formulaire
-                const items = [];
-                $('.order-item', '#ofItemsContainer').each(function() {
-                    items.push({
-                        reference: $('.of-ref', this).val(),
-                        quantite: $('.of-qte', this).val(),
-                        unite: $('.of-unite', this).val(),
-                        commande: $('.of-commande', this).val()
-                    });
-                });
-                
-                const ofData = {
-                    numero: $('#ofNumero').val(),
-                    client: $('#ofClient').val(),
-                    date: $('#ofDate').val(),
-                    statut: $('#ofStatut').val(),
-                    priorite: $('#ofPriorite').val(),
-                    dateLivraison: $('#ofDateLivraison').val(),
-                    commentaires: $('#ofCommentaires').val(),
-                    items: items
-                };
-                
-                // Enregistrement réel OF
-                fetch('/api/ordres/of', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(ofData)
-                })
-                .then(response => response.json().then(data => ({ status: response.status, body: data })))
-                .then(result => {
-                    if (result.status === 201) {
-                        showNotification('Ordre de fabrication enregistré avec succès!', 'success');
-                        loadOFData();
-                        loadTrackingData();
-                        updateSummary();
-                        $('#resetOfFormBtn').click();
-                    } else {
-                        showNotification(result.body.message || 'Erreur lors de l\'enregistrement OF', 'danger');
-                    }
-                })
-                .catch(err => {
-                    showNotification('Erreur réseau lors de l\'enregistrement OF', 'danger');
                 });
             }
             
@@ -1611,92 +1165,15 @@
                 }
             });
             
-            $(document).on('click', '.view-of-btn', function() {
-                const ofId = $(this).data('id');
-                const ofData = ofTable.data().toArray().find(of => of.id === ofId);
-                
-                if (ofData) {
-                    let itemsHtml = '';
-                    ofData.items.forEach((item, index) => {
-                        itemsHtml += `
-                            <tr>
-                                <td>${index + 1}</td>
-                                <td>${item.reference}</td>
-                                <td>${item.quantite}</td>
-                                <td>${item.unite}</td>
-                                <td>${item.commande || '-'}</td>
-                            </tr>
-                        `;
-                    });
-                    
-                    const modalContent = `
-                        <div class="row">
-                            <div class="col-md-6">
-                                <p><strong>N° OF:</strong> ${ofData.numero}</p>
-                                <p><strong>Client:</strong> ${ofData.client}</p>
-                                <p><strong>Date commande:</strong> ${new Date(ofData.date).toLocaleDateString()}</p>
-                                <p><strong>Statut:</strong> <span class="badge ${ofData.statut === 'Planifié' ? 'badge-primary' : 
-                                    ofData.statut === 'En cours' ? 'badge-warning' : 
-                                    ofData.statut === 'Terminé' ? 'badge-success' : 'badge-secondary'}">${ofData.statut}</span></p>
-                            </div>
-                            <div class="col-md-6">
-                                <p><strong>Priorité:</strong> ${ofData.priorite}</p>
-                                <p><strong>Date livraison prévue:</strong> ${ofData.dateLivraison ? new Date(ofData.dateLivraison).toLocaleDateString() : '-'}</p>
-                                <p><strong>Nombre d'articles:</strong> ${ofData.items.length}</p>
-                                <p><strong>Quantité totale:</strong> ${ofData.items.reduce((sum, item) => sum + parseFloat(item.quantite), 0)} ${ofData.items[0]?.unite || ''}</p>
-                            </div>
-                        </div>
-                        
-                        <div class="row mt-3">
-                            <div class="col-12">
-                                <p><strong>Commentaires:</strong></p>
-                                <p>${ofData.commentaires || 'Aucun commentaire'}</p>
-                            </div>
-                        </div>
-                        
-                        <div class="row mt-4">
-                            <div class="col-12">
-                                <h5>Articles à fabriquer</h5>
-                                <div class="table-responsive">
-                                    <table class="table table-sm">
-                                        <thead>
-                                            <tr>
-                                                <th>#</th>
-                                                <th>Référence</th>
-                                                <th>Quantité</th>
-                                                <th>Unité</th>
-                                                <th>N° Commande</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            ${itemsHtml}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                    
-                    $('#ofDetailsContent').html(modalContent);
-                    $('#ofDetailsModal').modal('show');
-                }
-            });
-            
             $(document).on('click', '.view-tracking-btn', function() {
                 const ref = $(this).data('ref');
                 const trackingData = trackingTable.data().toArray().find(item => item.reference === ref);
                 const oaData = oaTable.data().toArray();
-                const ofData = ofTable.data().toArray();
                 
                 if (trackingData) {
                     // Trouver les OA contenant cette référence
                     const oaWithRef = oaData.filter(oa => 
                         oa.items.some(item => item.reference === ref)
-                    );
-                    
-                    // Trouver les OF contenant cette référence
-                    const ofWithRef = ofData.filter(of => 
-                        of.items.some(item => item.reference === ref)
                     );
                     
                     let oaHtml = '';
@@ -1711,22 +1188,6 @@
                                 <td><span class="badge ${oa.statut === 'Confirmé' ? 'badge-primary' : 
                                     oa.statut === 'Livré partiel' ? 'badge-warning' : 
                                     oa.statut === 'Livré complet' ? 'badge-success' : 'badge-secondary'}">${oa.statut}</span></td>
-                            </tr>
-                        `;
-                    });
-                    
-                    let ofHtml = '';
-                    ofWithRef.forEach(of => {
-                        const item = of.items.find(i => i.reference === ref);
-                        ofHtml += `
-                            <tr>
-                                <td>${of.numero}</td>
-                                <td>${of.client}</td>
-                                <td>${new Date(of.date).toLocaleDateString()}</td>
-                                <td>${item.quantite} ${item.unite}</td>
-                                <td><span class="badge ${of.statut === 'Planifié' ? 'badge-primary' : 
-                                    of.statut === 'En cours' ? 'badge-warning' : 
-                                    of.statut === 'Terminé' ? 'badge-success' : 'badge-secondary'}">${of.statut}</span></td>
                             </tr>
                         `;
                     });
@@ -1771,26 +1232,6 @@
                                     </table>
                                 </div>
                             </div>
-                            
-                            <div class="col-md-6">
-                                <h5>Ordres de fabrication</h5>
-                                <div class="table-responsive">
-                                    <table class="table table-sm">
-                                        <thead>
-                                            <tr>
-                                                <th>N° OF</th>
-                                                <th>Client</th>
-                                                <th>Date</th>
-                                                <th>Quantité</th>
-                                                <th>Statut</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            ${ofHtml}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
                         </div>
                     `;
                     
@@ -1812,27 +1253,6 @@
                         if (data.success) {
                             showNotification('Ordre d\'achat supprimé avec succès!', 'success');
                             loadOAData();
-                            loadTrackingData();
-                        } else {
-                            showNotification(data.message || 'Erreur lors de la suppression', 'danger');
-                        }
-                    })
-                    .catch(() => showNotification('Erreur réseau lors de la suppression', 'danger'));
-                }
-            });
-            
-            $(document).on('click', '.delete-of-btn', function() {
-                const ofId = $(this).data('id');
-                if (confirm('Êtes-vous sûr de vouloir supprimer cet ordre de fabrication?')) {
-                    fetch('/api/ordres/of/' + ofId, {
-                        method: 'DELETE',
-                        headers: { 'Content-Type': 'application/json' }
-                    })
-                    .then(res => res.json())
-                    .then(data => {
-                        if (data.success) {
-                            showNotification('Ordre de fabrication supprimé avec succès!', 'success');
-                            loadOFData();
                             loadTrackingData();
                         } else {
                             showNotification(data.message || 'Erreur lors de la suppression', 'danger');

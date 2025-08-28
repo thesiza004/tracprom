@@ -3,13 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TraçaProm - Gestion des lots MP</title>
+    <title>TraçaProm - Réception des Matières Premières</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
-    <script src="auth.shared.js"></script>
-    <script src="auth.client.js"></script>
-    <script src="module.shared.js"></script>
     <style>
         :root {
             --primary-color: #2c3e50;
@@ -18,212 +14,100 @@
             --success-color: #2ecc71;
         }
 
-        .sidebar {
-            width: 250px;
-            background-color: #1a2634;
-            min-height: 100vh;
-            padding: 0;
-            color: white;
-            flex-shrink: 0;
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        .sidebar-header {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        .sidebar {
+            width: 260px;
+            background-color: #0f172a;
+            min-height: 100vh;
+            padding: 1rem 0;
+            color: #94a3b8;
+            flex-shrink: 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            transition: all 0.3s;
+            padding: 2rem;
         }
 
         .sidebar-logo {
             height: 40px;
             width: auto;
             display: block;
-            margin: 0 auto;
+            margin: 0 auto 1.5rem;
+            padding: 0 1.5rem;
         }
 
-        .sidebar .nav-link {
-            color: #ffffff;
-            padding: 15px 20px;
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            font-size: 15px;
+        .nav-link {
+            color: #94a3b8 !important;
+            padding: 0.875rem 1.5rem !important;
+            margin: 0.25rem 0;
+            transition: all 0.3s;
             border-left: 3px solid transparent;
         }
 
-        .sidebar .nav-link:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-            border-left-color: rgba(255, 255, 255, 0.5);
+        .nav-link:hover {
+            color: white !important;
+            background-color: rgba(255,255,255,0.1);
         }
 
-        .sidebar .nav-link.active {
+        .nav-link.active {
+            color: white !important;
             background-color: #3b82f6;
             border-left-color: white;
         }
 
-        .sidebar .nav-link i {
+        .nav-link i {
             width: 20px;
-            text-align: center;
             margin-right: 12px;
-            font-size: 16px;
-            opacity: 0.9;
+            font-size: 1.1rem;
         }
 
-        .content-header {
-            background-color: white;
-            padding: 20px 40px;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .content-body {
-            padding: 30px 40px;
-        }
-        .sidebar-header {
-            padding: 20px;
-            background-color: rgba(0, 0, 0, 0.2);
-        }
-        
-        .sidebar-menu {
-            padding: 0;
-            list-style: none;
-        }
-        
-        .sidebar-menu li {
-            padding: 10px 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s;
-        }
-        
-        .sidebar-menu li:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-        
-        .sidebar-menu li a {
-            color: white;
-            text-decoration: none;
-            display: block;
-        }
-        
-        .sidebar-menu li i {
-            margin-right: 10px;
-            width: 20px;
-            text-align: center;
-        }
-        
-        .main-content {
-            flex: 1;
-            background-color: #f8f9fa;
-            min-height: 100vh;
-            margin-left: var(--sidebar-width);
-            width: calc(100% - var(--sidebar-width));
-            padding: 20px;
-            overflow-x: hidden;
-        }
-        
         .card {
+            background: white;
             border: none;
             border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            padding: 1.5rem;
         }
-        
-        .card-header {
-            background-color: white;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+        .table th {
             font-weight: 600;
-            padding: 15px 20px;
+            color: #444;
         }
-        
-        .form-section {
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            margin-bottom: 30px;
-        }
-        
-        .form-control, .form-select {
-            height: 45px;
-            border-radius: 5px;
-            border: 1px solid #e0e0e0;
-        }
-        
-        .form-control:focus, .form-select:focus {
-            box-shadow: none;
-            border-color: var(--secondary-color);
-        }
-        
+
         .btn-primary {
-            background-color: var(--secondary-color);
-            border-color: var(--secondary-color);
-            padding: 10px 20px;
-            font-weight: 500;
+            background-color: #0d6efd;
+            border: none;
         }
-        
-        .btn-primary:hover {
-            background-color: #2980b9;
-            border-color: #2980b9;
+
+        .form-switch .form-check-input {
+            width: 3em;
         }
-        
-        .table-responsive {
-            border-radius: 10px;
-            overflow: hidden;
+
+        .input-group {
+            max-width: 500px;
         }
-        
-        .table {
-            margin-bottom: 0;
+
+        .history-table {
+            margin-top: 2rem;
         }
-        
-        .table thead th {
-            background-color: var(--primary-color);
-            color: white;
-            border-bottom: none;
-        }
-        
-        .table tbody tr:hover {
-            background-color: rgba(52, 152, 219, 0.1);
-        }
-        
-        .badge {
-            padding: 5px 10px;
-            font-weight: 500;
-        }
-        
-        .badge-success {
-            background-color: #2ecc71;
-        }
-        
-        .badge-warning {
-            background-color: #f39c12;
-        }
-        
-        .badge-danger {
-            background-color: #e74c3c;
-        }
-        
-        .search-box {
-            position: relative;
-        }
-        
-        .search-box i {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            color: #95a5a6;
-        }
-        
-        .search-box input {
-            padding-left: 35px;
-        }
-        
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: none;
-        }
-        
+
         @media (max-width: 768px) {
             .sidebar {
-                margin-left: -250px;
+                margin-left: -260px;
             }
             
             .sidebar.active {
@@ -232,36 +116,28 @@
             
             .main-content {
                 margin-left: 0;
+                padding: 1rem;
             }
             
             .main-content.active {
-                margin-left: 250px;
+                margin-left: 260px;
             }
-        }
-        
-        /* Animation */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.5s ease-out;
         }
     </style>
 </head>
 <body>
     <div class="d-flex">
-            <!-- Sidebar -->
-            <div class="sidebar d-flex flex-column">
-                <div class="sidebar-header p-3 mb-2">
-                    <img src="prominox.png" alt="Prominox" class="sidebar-logo">
-                </div>
+        <!-- Sidebar -->
+        <div class="sidebar d-flex flex-column">
+            <div class="mb-4 pt-3">
+                <img src="prominox.png" alt="Prominox" class="sidebar-logo">
+            </div>
+            <div class="nav flex-column">
                 <a href="login.html" class="nav-link">
                     <i class="fas fa-home"></i> Tableau de bord
                 </a>
                 <a href="module1.html" class="nav-link active">
-                    <i class="fas fa-boxes"></i> Lots MP
+                    <i class="fas fa-boxes"></i> Réception MP
                 </a>
                 <a href="module2.html" class="nav-link">
                     <i class="fas fa-exchange-alt"></i> Mouvements MP
@@ -281,349 +157,412 @@
                 <a href="#logout" class="nav-link" data-action="logout">
                     <i class="fas fa-sign-out-alt"></i> Déconnexion
                 </a>
+            </div>
         </div>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <div class="container-fluid">
-            <!-- Notification -->
-            <div class="notification">
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <span class="notification-message"></span>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <!-- Main Content -->
+        <div class="main-content">
+        <!-- En-tête -->
+        <div class="header">
+            <div>
+                <h1 class="mb-0"><i class="fas fa-barcode me-2 text-primary"></i>Réception des Matières Premières</h1>
+                <p class="text-muted">Gestion des entrées de matières premières par OA</p>
+            </div>
+        </div>
+        <!-- Section OA -->
+        <div class="card">
+            <h3 class="mb-4"><i class="fas fa-shopping-cart me-2"></i>Ordre d'Achat</h3>
+            
+            <!-- Input OA -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">Code commande</label>
+                <div class="d-flex gap-3">
+                    <div class="input-group">
+                        <input type="text" id="oaSearch" class="form-control" placeholder="Saisir le code Commande">
+                        <button class="btn btn-primary" id="searchOA">
+                            <i class="fas fa-sync-alt me-2"></i>Charger les articles
+                        </button>
+                    </div>
+                    <div class="form-check form-switch d-flex align-items-center">
+                        <input class="form-check-input" type="checkbox" id="receptionComplete">
+                        <label class="form-check-label ms-2" for="receptionComplete">Réception complète</label>
+                    </div>
                 </div>
             </div>
-            
-            <!-- Page Header -->
-            <div class="row mb-4">
-                <div class="col-md-6">
-                    <h2 class="fw-bold"><i class="fas fa-barcode me-2"></i> Gestion des lots MP</h2>
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="#">TraçaProm</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Lots MP</li>
-                        </ol>
-                    </nav>
+
+            <!-- Détails OA -->
+            <div id="oaDetails" style="display: none;">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label class="text-muted small">Fournisseur</label>
+                            <p class="mb-0 fw-bold" id="fournisseur"></p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label class="text-muted small">Date commande</label>
+                            <p class="mb-0 fw-bold" id="dateCommande"></p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label class="text-muted small">Statut</label>
+                            <p class="mb-0 fw-bold" id="statut"></p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label class="text-muted small">Livraison prévue</label>
+                            <p class="mb-0 fw-bold" id="dateLivraison"></p>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-md-6 text-end">
-                    <button class="btn btn-primary" id="toggleFormBtn">
-                        <i class="fas fa-plus me-2"></i>Nouveau lot
+            </div>
+
+            <!-- Table des articles -->
+            <div id="articlesTable" class="mt-4" style="display: none;">
+                <h5 class="mb-3">Articles à réceptionner</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="selectAll">
+                                    </div>
+                                </th>
+                                <th>RÉFÉRENCE</th>
+                                <th>DÉSIGNATION</th>
+                                <th>UNITÉ</th>
+                                <th class="text-end">QUANTITÉ COMMANDÉE</th>
+                                <th class="text-end">DÉJÀ REÇUE</th>
+                                <th class="text-end">À RECEVOIR</th>
+                                <th class="text-end" style="min-width: 150px;">QUANTITÉ REÇUE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="articlesList">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex justify-content-end mt-3">
+                    <button class="btn btn-primary" id="saveReception">
+                        <i class="fas fa-save me-2"></i>Enregistrer
                     </button>
                 </div>
             </div>
-            
-            <!-- Form Section -->
-            <div class="form-section fade-in" id="formSection">
-                <h4 class="mb-4"><i class="fas fa-edit me-2"></i>Saisie d'un nouveau lot</h4>
-                <form id="lotForm">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="lotId" class="form-label">Identifiant du lot</label>
-                            <input type="text" class="form-control" id="lotId" required>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label for="lotType" class="form-label">Type de matière première</label>
-                            <select class="form-select" id="lotType" required>
-                                <option value="" selected disabled>Sélectionnez un type</option>
-                                <option value="Acier">Acier</option>
-                                <option value="Aluminium">Aluminium</option>
-                                <option value="Cuivre">Cuivre</option>
-                                <option value="Plastique">Plastique</option>
-                                <option value="Autre">Autre</option>
-                            </select>
-                        </div>
+        </div>
+
+        <!-- Historique des lots -->
+        <div class="card mt-4">
+            <h3 class="mb-4"><i class="fas fa-history me-2"></i>Liste des lots enregistrés</h3>
+            <div class="table-responsive">
+                <div class="d-flex justify-content-between mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <span>Show</span>
+                        <select class="form-select form-select-sm" id="entriesPerPage" style="width: auto;">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                        <span>entries</span>
                     </div>
-                    
-                    <div class="row">
-                        <div class="col-md-4 mb-3">
-                            <label for="quantite" class="form-label">Quantité (kg)</label>
-                            <input type="number" class="form-control" id="quantite" min="0" step="0.01" required>
-                        </div>
-                        <div class="col-md-4 mb-3">
-                            <label for="commande" class="form-label">Commande client</label>
-                            <input type="text" class="form-control" id="commande" required>
-                        </div>
-                        <div class="col-md-4 mb-3">
-                            <label for="dateReception" class="form-label">Date de réception</label>
-                            <input type="date" class="form-control" id="dateReception" required>
-                        </div>
-                    </div>
-                    
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="fournisseur" class="form-label">Fournisseur</label>
-                            <select class="form-select" id="fournisseur" required>
-                                <option value="" selected disabled>Sélectionnez un fournisseur</option>
-                                <option value="Fournisseur A">Fournisseur A</option>
-                                <option value="Fournisseur B">Fournisseur B</option>
-                                <option value="Fournisseur C">Fournisseur C</option>
-                                <option value="Autre">Autre</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label for="qualite" class="form-label">Statut qualité</label>
-                            <select class="form-select" id="qualite" required>
-                                <option value="Conforme" selected>Conforme</option>
-                                <option value="En attente">En attente</option>
-                                <option value="Non conforme">Non conforme</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="commentaires" class="form-label">Commentaires</label>
-                        <textarea class="form-control" id="commentaires" rows="3"></textarea>
-                    </div>
-                    
-                    <div class="text-end">
-                        <button type="button" class="btn btn-outline-secondary me-2" id="resetFormBtn">
-                            <i class="fas fa-undo me-1"></i>Réinitialiser
-                        </button>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-save me-1"></i>Enregistrer
-                        </button>
-                    </div>
-                </form>
-            </div>
-            
-            <!-- Table Section -->
-            <div class="card fade-in">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0"><i class="fas fa-table me-2"></i>Liste des lots enregistrés</h5>
-                    <div class="search-box">
-                        <i class="fas fa-search"></i>
-                        <input type="text" class="form-control" id="searchInput" placeholder="Rechercher...">
+                    <div class="d-flex align-items-center">
+                        <span class="me-2">Search:</span>
+                        <input type="search" class="form-control form-control-sm" id="searchLots">
                     </div>
                 </div>
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table table-hover" id="lotsTable">
-                            <thead>
-                                <tr>
-                                    <th>ID Lot</th>
-                                    <th>Type MP</th>
-                                    <th>Quantité (kg)</th>
-                                    <th>Commande</th>
-                                    <th>Fournisseur</th>
-                                    <th>Date réception</th>
-                                    <th>Qualité</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- Les données seront chargées dynamiquement -->
-                            </tbody>
-                        </table>
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Commande</th>
+                            <th>Article</th>
+                            <th>Quantité (kg)</th>
+                            <th>Fournisseur</th>
+                            <th>Date réception</th>
+                            <th>Qualité</th>
+                            <th>Opérateur</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lotsHistory">
+                    </tbody>
+                </table>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div id="tableInfo">Showing 0 to 0 of 0 entries</div>
+                    <div class="pagination-buttons">
+                        <button class="btn btn-outline-primary btn-sm" id="prevPage">Previous</button>
+                        <button class="btn btn-outline-primary btn-sm ms-2" id="nextPage">Next</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
-    <!-- Modal -->
-    <div class="modal fade" id="lotModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Détails du lot</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body" id="lotDetails">
-                    <!-- Les détails seront chargés dynamiquement -->
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="auth.client.js"></script>
-    <script src="module.client.js"></script>
-    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
     <script>
-        $(document).ready(function() {
-            // Initialiser DataTable
-            const table = $('#lotsTable').DataTable({
-                language: {
-                    url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/fr-FR.json'
-                },
-                responsive: true,
-                autoWidth: false,
-                order: [[5, 'desc']]
+        // Variables globales pour la pagination
+        let currentPage = 1;
+        let entriesPerPage = 10;
+        let allLots = [];
+        let operateur = ''; // Sera défini lors de la connexion
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            const oaSearch = document.getElementById('oaSearch');
+            const searchOAButton = document.getElementById('searchOA');
+            const oaDetails = document.getElementById('oaDetails');
+            const articlesTable = document.getElementById('articlesTable');
+            
+            // Récupérer l'opérateur depuis le localStorage
+            operateur = localStorage.getItem('username') || 'Opérateur';
+
+            // Charger l'historique des lots
+            await loadLotsHistory();
+
+            // Event listeners pour la pagination
+            document.getElementById('entriesPerPage').addEventListener('change', function(e) {
+                entriesPerPage = parseInt(e.target.value);
+                currentPage = 1;
+                filterAndDisplayLots();
             });
-            
-            // Recherche instantanée
-            $('#searchInput').keyup(function() {
-                table.search(this.value).draw();
+
+            document.getElementById('searchLots').addEventListener('input', function(e) {
+                currentPage = 1;
+                filterAndDisplayLots();
             });
-            
-            // Charger les données initiales
-            loadLotsData();
-            
-            // Gestion du formulaire
-            $('#lotForm').submit(function(e) {
-                e.preventDefault();
-                saveLot();
+
+            document.getElementById('prevPage').addEventListener('click', function() {
+                if (currentPage > 1) {
+                    currentPage--;
+                    filterAndDisplayLots();
+                }
             });
-            
-            // Réinitialiser le formulaire
-            $('#resetFormBtn').click(function() {
-                $('#lotForm')[0].reset();
+
+            document.getElementById('nextPage').addEventListener('click', function() {
+                const maxPage = Math.ceil(allLots.length / entriesPerPage);
+                if (currentPage < maxPage) {
+                    currentPage++;
+                    filterAndDisplayLots();
+                }
             });
-            
-            // Basculer l'affichage du formulaire
-            $('#toggleFormBtn').click(function() {
-                $('#formSection').toggleClass('d-none');
-                $(this).html(function(i, html) {
-                    return html.includes('Nouveau lot') ? 
-                        '<i class="fas fa-times me-2"></i>Fermer' : 
-                        '<i class="fas fa-plus me-2"></i>Nouveau lot';
+
+            // Search for OA
+            async function searchOA() {
+                const oaId = oaSearch.value.trim();
+                if (!oaId) {
+                    alert('Veuillez saisir un identifiant OA');
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`/api/oa/${encodeURIComponent(oaId)}`);
+                    const data = await response.json();
+
+                    if (data.error) {
+                        alert(data.message);
+                        oaDetails.style.display = 'none';
+                        articlesTable.style.display = 'none';
+                        return;
+                    }
+
+                    // Afficher les détails de l'OA
+                    document.getElementById('fournisseur').textContent = data.data.fournisseur;
+                    document.getElementById('dateCommande').textContent = new Date(data.data.date).toLocaleDateString();
+                    document.getElementById('statut').textContent = data.data.statut;
+                    document.getElementById('dateLivraison').textContent = new Date(data.data.dateLivraison).toLocaleDateString();
+
+                    // Afficher les articles
+                    const articlesList = document.getElementById('articlesList');
+                    articlesList.innerHTML = '';
+
+                    if (data.data.items && data.data.items.length > 0) {
+                        data.data.items.forEach(article => {
+                            const quantiteRecue = article.quantiteRecue || 0;
+                            const quantiteRestante = article.quantite - quantiteRecue;
+
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>
+                                    <div class="form-check">
+                                        <input class="form-check-input article-select" type="checkbox" value="${article.reference}">
+                                    </div>
+                                </td>
+                                <td>${article.reference}</td>
+                                <td>${article.reference}</td>
+                                <td>${article.unite}</td>
+                                <td class="text-end">${article.quantite}</td>
+                                <td class="text-end">${quantiteRecue}</td>
+                                <td class="text-end">${quantiteRestante}</td>
+                                <td class="text-end">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <input type="number" class="form-control form-control-sm quantite-recue" min="0" max="${quantiteRestante}" 
+                                               step="0.01" style="max-width: 100px;">
+                                        <button class="btn btn-sm btn-success btn-recu" title="Marquer comme entièrement reçu">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2">
+                                        <select class="form-select form-select-sm statut-qualite">
+                                            <option value="En attente">En attente</option>
+                                            <option value="Conforme">Conforme</option>
+                                            <option value="Non conforme">Non conforme</option>
+                                        </select>
+                                    </div>
+                                </td>
+                            `;
+                            articlesList.appendChild(row);
+                        });
+                    }
+
+                    oaDetails.style.display = 'block';
+                    articlesTable.style.display = 'block';
+
+                } catch (error) {
+                    console.error('Erreur:', error);
+                    alert('Erreur lors de la recherche de l\'OA');
+                }
+            }
+
+            // Charger l'historique des lots
+            async function loadLotsHistory() {
+                try {
+                    const response = await fetch('/api/lots');
+                    const lots = await response.json();
+                    allLots = lots;
+                    filterAndDisplayLots();
+                } catch (error) {
+                    console.error('Erreur lors du chargement de l\'historique:', error);
+                }
+            }
+
+            // Filtrer et afficher les lots
+            function filterAndDisplayLots() {
+                const searchTerm = document.getElementById('searchLots').value.toLowerCase();
+                let filteredLots = allLots.filter(lot => {
+                    return Object.values(lot).some(value => 
+                        String(value).toLowerCase().includes(searchTerm)
+                    );
                 });
-            });
-            
-            // Fonction pour charger les données
-            function loadLotsData() {
-                // Charger les lots depuis l'API serveur
-                $.get('/api/lots', function(lots) {
-                    table.clear();
-                    lots.forEach(function(lot) {
-                        let qualiteBadge;
-                        if (lot.qualite === 'Conforme') {
-                            qualiteBadge = '<span class="badge badge-success">Conforme</span>';
-                        } else if (lot.qualite === 'Non conforme') {
-                            qualiteBadge = '<span class="badge badge-danger">Non conforme</span>';
-                        } else {
-                            qualiteBadge = '<span class="badge badge-warning">En attente</span>';
-                        }
-                        table.row.add([
-                            lot.id,
-                            lot.type,
-                            lot.quantite,
-                            lot.commande,
-                            lot.fournisseur,
-                            new Date(lot.dateReception).toLocaleDateString(),
-                            qualiteBadge,
-                            `<button class="btn btn-sm btn-outline-primary view-btn" data-id="${lot.id}">
+
+                // Trier par date de réception (plus récent en premier)
+                filteredLots.sort((a, b) => new Date(b.dateReception) - new Date(a.dateReception));
+
+                // Pagination
+                const start = (currentPage - 1) * entriesPerPage;
+                const end = start + entriesPerPage;
+                const displayedLots = filteredLots.slice(start, end);
+
+                // Mettre à jour l'info de pagination
+                const totalLots = filteredLots.length;
+                document.getElementById('tableInfo').textContent = 
+                    `Showing ${start + 1} to ${Math.min(end, totalLots)} of ${totalLots} entries`;
+
+                // Afficher les lots
+                const tbody = document.getElementById('lotsHistory');
+                tbody.innerHTML = displayedLots.map(lot => `
+                    <tr>
+                        <td>${lot.commande}</td>
+                        <td>${lot.oaArticleRef || 'N/A'}</td>
+                        <td>${lot.quantite}</td>
+                        <td>${lot.fournisseur}</td>
+                        <td>${new Date(lot.dateReception).toLocaleDateString()}</td>
+                        <td>${lot.qualite}</td>
+                        <td>${lot.username || localStorage.getItem('username') || 'N/A'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-info me-1" onclick="viewLot('${lot.id}')">
                                 <i class="fas fa-eye"></i>
                             </button>
-                            <button class="btn btn-sm btn-outline-danger delete-btn" data-id="${lot.id}">
-                                <i class="fas fa-trash"></i>
-                            </button>`
-                        ]).draw(false);
-                    });
-                });
+                        </td>
+                    </tr>
+                `).join('');
+
+                // Mettre à jour l'état des boutons de pagination
+                document.getElementById('prevPage').disabled = currentPage === 1;
+                document.getElementById('nextPage').disabled = end >= totalLots;
             }
-            
-            // Fonction pour sauvegarder un nouveau lot
-            function saveLot() {
-                const formData = {
-                    id: $('#lotId').val(),
-                    type: $('#lotType').val(),
-                    quantite: $('#quantite').val(),
-                    commande: $('#commande').val(),
-                    dateReception: $('#dateReception').val(),
-                    fournisseur: $('#fournisseur').val(),
-                    qualite: $('#qualite').val(),
-                    commentaires: $('#commentaires').val()
-                };
-                $.ajax({
-                    url: '/api/lots',
-                    type: 'POST',
-                    contentType: 'application/json',
-                    data: JSON.stringify(formData),
-                    success: function(data) {
-                        showNotification('Lot enregistré avec succès!', 'success');
-                        $('#lotForm')[0].reset();
-                        loadLotsData();
-                    },
-                    error: function(xhr) {
-                        let msg = 'Erreur lors de l\'enregistrement';
-                        if (xhr.responseJSON && xhr.responseJSON.message) {
-                            msg = xhr.responseJSON.message;
-                        }
-                        showNotification(msg, 'danger');
-                    }
-                });
-            }
-            
-            // Afficher les détails d'un lot
-            $(document).on('click', '.view-btn', function() {
-                const lotId = $(this).data('id');
-                const lots = JSON.parse(localStorage.getItem('lots') || '[]');
-                const lot = lots.find(l => l.id === lotId);
-                
-                if (lot) {
-                    const modalContent = `
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <p><strong>ID Lot:</strong> ${lot.id}</p>
-                                    <p><strong>Type MP:</strong> ${lot.type}</p>
-                                    <p><strong>Quantité:</strong> ${lot.quantite} kg</p>
-                                    <p><strong>Commande:</strong> ${lot.commande}</p>
-                                </div>
-                                <div class="col-md-6">
-                                    <p><strong>Fournisseur:</strong> ${lot.fournisseur}</p>
-                                    <p><strong>Date réception:</strong> ${new Date(lot.dateReception).toLocaleDateString()}</p>
-                                    <p><strong>Statut qualité:</strong> ${lot.qualite}</p>
-                                </div>
-                            </div>
-                            <div class="row mt-3">
-                                <div class="col-12">
-                                    <p><strong>Commentaires:</strong></p>
-                                    <p>${lot.commentaires || 'Aucun commentaire'}</p>
-                                </div>
-                            </div>
-                        `;
-                        
-                        $('#lotDetails').html(modalContent);
-                        $('#lotModal').modal('show');
+
+            // Event listeners
+            searchOAButton.addEventListener('click', searchOA);
+            oaSearch.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchOA();
                 }
             });
-            
-            // Supprimer un lot
-            $(document).on('click', '.delete-btn', function() {
-                const lotId = $(this).data('id');
+
+            // Gérer le bouton "Reçu" pour chaque article
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.btn-recu')) {
+                    const row = e.target.closest('tr');
+                    const quantiteInput = row.querySelector('.quantite-recue');
+                    const maxQuantite = parseFloat(quantiteInput.max);
+                    quantiteInput.value = maxQuantite;
+                }
+            });
+
+            // Gérer l'enregistrement des réceptions
+            document.getElementById('saveReception').addEventListener('click', async () => {
+                const oaId = oaSearch.value.trim();
+                if (!oaId) {
+                    alert('Aucun OA sélectionné');
+                    return;
+                }
+
+                const lots = [];
+                const rows = document.querySelectorAll('#articlesList tr');
                 
-                if (confirm('Êtes-vous sûr de vouloir supprimer ce lot?')) {
-                    let lots = JSON.parse(localStorage.getItem('lots') || '[]');
-                    lots = lots.filter(lot => lot.id !== lotId);
-                    localStorage.setItem('lots', JSON.stringify(lots));
+                for (const row of rows) {
+                    const quantiteInput = row.querySelector('.quantite-recue');
+                    if (!quantiteInput || !quantiteInput.value) continue;
+
+                    const quantite = parseFloat(quantiteInput.value);
+                    if (quantite <= 0) continue;
+
+                    const reference = row.querySelector('.article-select').value;
                     
-                    showNotification('Lot supprimé avec succès!', 'success');
-                    loadLotsData();
+                    // Créer un nouveau lot
+                    const lot = {
+                        id: `${oaId}-${reference}-${Date.now()}`,
+                        type: 'Autre', // À adapter selon vos besoins
+                        quantite: quantite,
+                        commande: oaId,
+                        dateReception: new Date().toISOString(),
+                        fournisseur: document.getElementById('fournisseur').textContent,
+                        qualite: row.querySelector('.statut-qualite').value,
+                        oaId: oaId,
+                        oaArticleRef: reference,
+                        oaQuantityReceived: quantite,
+                        username: localStorage.getItem('username')
+                    };
+
+                    lots.push(lot);
                 }
-            });
-            
-            // Afficher une notification
-            function showNotification(message, type) {
-                const notification = $('.notification');
-                const alert = notification.find('.alert');
-                
-                alert.removeClass('alert-success alert-danger alert-warning')
-                     .addClass(`alert-${type}`);
-                
-                notification.find('.notification-message').text(message);
-                notification.fadeIn();
-                
-                setTimeout(function() {
-                    notification.fadeOut();
-                }, 5000);
-            }
-            
-            // Définir la date du jour par défaut
-            const today = new Date().toISOString().split('T')[0];
-            $('#dateReception').val(today);
-            
-            // Générer un ID de lot automatique
-            $('#lotType').change(function() {
-                if (!$('#lotId').val()) {
-                    const prefix = $('#lotType').val().substring(0, 3).toUpperCase();
-                    const randomNum = Math.floor(1000 + Math.random() * 9000);
-                    $('#lotId').val(`${prefix}-${randomNum}`);
+
+                if (lots.length === 0) {
+                    alert('Aucune quantité à enregistrer');
+                    return;
+                }
+
+                try {
+                    // Enregistrer chaque lot
+                    for (const lot of lots) {
+                        const response = await fetch('/api/lots', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(lot)
+                        });
+
+                        if (!response.ok) {
+                            const error = await response.json();
+                            throw new Error(error.message || 'Erreur lors de l\'enregistrement');
+                        }
+                    }
+
+                    alert('Réception enregistrée avec succès');
+                    searchOA(); // Recharger les données de l'OA
+                } catch (error) {
+                    alert(error.message);
                 }
             });
         });

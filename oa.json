@@ -1,27 +1,5 @@
 [
   {
-    "id": "06888e23-59d5-4f66-a33a-9556456e5443",
-    "numero": "OA-1493",
-    "codeCommande": "jesa_08/08",
-    "fournisseur": "Fournisseur C",
-    "date": "2025-08-23",
-    "statut": "En attente",
-    "priorite": "Normale",
-    "dateLivraison": "2025-08-27",
-    "commentaires": "",
-    "items": [
-      {
-        "reference": "ALU-001",
-        "quantite": "5678",
-        "unite": "kg",
-        "prix": "7"
-      }
-    ],
-    "createdAt": "2025-08-23T16:28:26.597Z",
-    "updatedAt": "2025-08-23T16:28:26.597Z"
-  },
-  {
-    "id": "2f01386b-3da5-4504-83b7-54d75cd67fa9",
     "numero": "OA-6747",
     "codeCommande": "casa_6789",
     "fournisseur": "Fournisseur B",
@@ -42,24 +20,116 @@
     "updatedAt": "2025-08-23T16:29:16.464Z"
   },
   {
-    "id": "a4675719-3c0e-439f-b0d9-34b37af97eb5",
-    "numero": "OA-5159",
-    "codeCommande": "jesa_0808",
+    "numero": "OA-6407",
+    "codeCommande": "9999",
+    "fournisseur": "Fournisseur A",
+    "date": "2025-08-24",
+    "statut": "Partiellement livré",
+    "priorite": "Normale",
+    "dateLivraison": "2025-08-29",
+    "commentaires": "",
+    "items": [
+      {
+        "reference": "ACIER-001",
+        "quantite": "9999",
+        "unite": "kg",
+        "prix": "9",
+        "quantiteRecue": 9999
+      },
+      {
+        "reference": "ACIER-002",
+        "quantite": "8888",
+        "unite": "kg",
+        "prix": "8",
+        "quantiteRecue": 8888
+      },
+      {
+        "reference": "ALU-001",
+        "quantite": "7777",
+        "unite": "kg",
+        "prix": "7",
+        "quantiteRecue": 0
+      },
+      {
+        "reference": "CUIVRE-001",
+        "quantite": "6666",
+        "unite": "kg",
+        "prix": "6",
+        "quantiteRecue": 0
+      }
+    ],
+    "id": "9999",
+    "createdAt": "2025-08-24T13:44:14.694Z",
+    "updatedAt": "2025-08-24T13:44:14.694Z"
+  },
+  {
+    "numero": "OA-3893",
+    "codeCommande": "0000",
+    "fournisseur": "Fournisseur B",
+    "date": "2025-08-24",
+    "statut": "En attente",
+    "priorite": "Normale",
+    "dateLivraison": "2025-08-27",
+    "commentaires": "",
+    "items": [
+      {
+        "reference": "ACIER-002",
+        "quantite": "809",
+        "unite": "kg",
+        "prix": "7"
+      }
+    ],
+    "id": "0000",
+    "createdAt": "2025-08-24T14:09:13.162Z",
+    "updatedAt": "2025-08-24T14:09:13.162Z"
+  },
+  {
+    "numero": "OA-7620",
+    "codeCommande": "ocp",
     "fournisseur": "Fournisseur C",
-    "date": "2025-08-23",
-    "statut": "Livré partiel",
+    "date": "2025-08-24",
+    "statut": "Livré",
     "priorite": "Normale",
     "dateLivraison": "2025-08-21",
     "commentaires": "",
     "items": [
       {
         "reference": "ACIER-002",
-        "quantite": "5678",
+        "quantite": "798",
         "unite": "kg",
-        "prix": "8"
+        "prix": "9",
+        "quantiteRecue": 798
       }
     ],
-    "createdAt": "2025-08-23T16:34:48.937Z",
-    "updatedAt": "2025-08-23T16:34:48.937Z"
+    "id": "ocp",
+    "createdAt": "2025-08-24T14:34:30.480Z",
+    "updatedAt": "2025-08-24T14:34:30.480Z"
+  },
+  {
+    "numero": "OA-8028",
+    "codeCommande": "jesa_0808",
+    "fournisseur": "Fournisseur B",
+    "date": "2025-08-27",
+    "statut": "En attente",
+    "priorite": "Normale",
+    "dateLivraison": "2025-08-31",
+    "commentaires": "",
+    "items": [
+      {
+        "reference": "ACIER-002",
+        "quantite": "90",
+        "unite": "kg",
+        "prix": "9"
+      },
+      {
+        "reference": "CUIVRE-001",
+        "quantite": "79",
+        "unite": "m",
+        "prix": "18"
+      }
+    ],
+    "id": "jesa_0808",
+    "createdAt": "2025-08-27T13:38:24.432Z",
+    "updatedAt": "2025-08-27T13:38:24.432Z"
   }
 ]

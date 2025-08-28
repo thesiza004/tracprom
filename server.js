@@ -28,6 +28,9 @@ app.use(express.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 
 // Import routers
+// Routes pour les OA
+const oaRouter = require('./module1');
+app.use('/', oaRouter);
 const loginRouter = require('./login');
 const usersRouter = require('./gestion_utilisateur_api');
 const ordresRouter = require('./module3');

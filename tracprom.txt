@@ -1,0 +1,386 @@
+# Documentation du projet TraçaProm
+
+## 1. Connexion et Tableau de bord
+
+Lorsque l'utilisateur accède à l'application TraçaProm, il est d'abord dirigé vers la page de connexion (`login.html`). Cette page permet à chaque utilisateur de s'authentifier à l'aide de son identifiant et mot de passe. Une fois connecté, l'utilisateur est redirigé vers le tableau de bord principal.
+
+### Fonctionnement de login.html
+
+- **login.html** : Page d'interface de connexion. Elle contient un formulaire avec les champs identifiant et mot de passe, un bouton de connexion, et des messages d'erreur en cas d'échec.
+- **login.client.js** : Script côté client qui gère la soumission du formulaire, la validation des champs, l'envoi des données au serveur, la gestion des erreurs et la redirection après succès.
+- **auth.client.js** : Utilitaires partagés pour la gestion du token JWT, la vérification de l'authentification, la déconnexion et la gestion des rôles utilisateur.
+- **auth.shared.js** : Script partagé pour vérifier les permissions d'accès à chaque module selon le rôle de l'utilisateur. Il redirige vers login.html si l'utilisateur n'est pas authentifié ou n'a pas les droits nécessaires.
+- **login.js** : Script côté serveur (Node.js/Express) qui reçoit les données du formulaire, vérifie les identifiants dans la base (fichier JSON), génère le token JWT et le renvoie au client.
+- **users.json** : Fichier de stockage des utilisateurs, contenant les identifiants, mots de passe (hashés), rôles et autres informations nécessaires à l'authentification.
+
+### Processus de connexion
+1. L'utilisateur saisit ses identifiants sur `login.html`.
+2. `login.client.js` envoie les données au serveur via une requête POST.
+3. Le serveur (`login.js`) vérifie les identifiants dans `users.json`.
+4. Si la connexion est réussie, le serveur renvoie un token JWT.
+5. Le client stocke le token dans le localStorage et redirige l'utilisateur vers le tableau de bord.
+6. Les scripts `auth.client.js` et `auth.shared.js` vérifient le token à chaque navigation et gèrent les permissions d'accès.
+7. En cas de déconnexion, le token est supprimé et l'utilisateur est redirigé vers `login.html`.
+
+Ce système garantit que seuls les utilisateurs autorisés peuvent accéder aux modules de l'application, et que chaque module est protégé selon le rôle défini dans `users.json`.
+
+---
+
+# 2. Module 1 : Réception des Matières Premières
+
+Le module1 est dédié à la gestion de la réception des matières premières par Ordre d'Achat (OA). Il permet de rechercher une commande OA, d'afficher ses articles, d'enregistrer la réception des lots, et de consulter l'historique des réceptions.
+
+### Fichiers impliqués
+- **module1.html** : Interface principale du module. Contient la sidebar de navigation, le formulaire de recherche OA, la table des articles à réceptionner, et l'historique des lots.
+- **module1.js** : Backend Express gérant les routes `/api/lots` et `/api/oa`, la lecture/écriture des fichiers `lots.json` et `oa.json`, la validation des données, et la mise à jour automatique du statut OA.
+- **lots.json** : Stocke tous les lots réceptionnés, avec leurs quantités, références, dates, qualité, opérateur, etc.
+- **oa.json** : Stocke les Ordres d'Achat, leurs articles, quantités commandées/reçues, statut, fournisseur, etc.
+
+### Fonctionnement détaillé
+
+#### 1. Recherche et affichage d'un OA
+- L'utilisateur saisit le code commande OA dans le champ prévu et clique sur "Charger les articles".
+- Une requête est envoyée à `/api/oa/{codeCommande}` pour récupérer les détails de l'OA (fournisseur, date, statut, livraison, articles).
+- Les articles de l'OA sont affichés dans une table, avec les quantités commandées, déjà reçues, à recevoir, et un champ pour saisir la quantité reçue.
+
+#### 2. Enregistrement de la réception
+- L'utilisateur saisit les quantités reçues pour chaque article et sélectionne le statut qualité (Conforme, Non conforme, En attente).
+- En cliquant sur "Enregistrer", chaque lot est envoyé en POST à `/api/lots`.
+- Le backend vérifie la validité des données, la cohérence avec l'OA, et enregistre le lot dans `lots.json`.
+- Après chaque enregistrement, le statut de l'OA est mis à jour automatiquement ("Livré", "Partiellement livré", "En attente") selon les quantités reçues.
+
+#### 3. Historique des lots
+- L'historique affiche tous les lots enregistrés, paginés et filtrables.
+- Les lots sont récupérés via `/api/lots` et affichés avec leurs informations (commande, article, quantité, fournisseur, date, qualité, opérateur).
+
+#### 4. Sécurité et permissions
+- Le nom de l'opérateur est récupéré depuis le localStorage (stocké lors de la connexion).
+- L'accès au module est protégé par le système d'authentification (voir paragraphe 1).
+
+#### 5. Sidebar et navigation
+- La sidebar fixe permet de naviguer entre les modules (Tableau de bord, Réception MP, Mouvements MP, OA/OF, KPI, Gestion Utilisateurs, Paramètres, Déconnexion).
+- Le style et le comportement de la sidebar sont harmonisés sur tous les modules.
+
+#### 6. Mise à jour automatique du statut OA
+- Après chaque réception, le backend recalcule les quantités reçues pour chaque article de l'OA et met à jour le statut global ("Livré", "Partiellement livré", "En attente") dans `oa.json`.
+
+#### 7. Fichiers et données manipulés
+- **lots.json** : Chaque lot contient id, type, quantite, commande, dateReception, fournisseur, qualite, oaId, oaArticleRef, oaQuantityReceived, username, timestamps.
+- **oa.json** : Chaque OA contient codeCommande, fournisseur, date, statut, dateLivraison, items (articles avec référence, quantité, unité, prix, quantiteRecue), etc.
+
+#### 8. Points techniques importants
+- Validation stricte des données côté backend (type, quantité, qualité, etc.).
+- Pagination et recherche côté frontend pour l'historique des lots.
+- Utilisation de Bootstrap 5 et FontAwesome pour le style.
+- Toutes les opérations critiques (réception, mise à jour OA) sont journalisées dans les fichiers JSON.
+
+---
+
+# 3. Module 2 : Gestion des Mouvements Matières Premières
+
+Le module2 gère tous les mouvements de matières premières (MP) à partir des lots réceptionnés. Il permet d'enregistrer les sorties de stock, de suivre l'historique des mouvements, d'afficher des statistiques et de mettre à jour les quantités disponibles dans chaque lot.
+
+### Fichiers impliqués
+- **module2.html** : Interface principale du module. Contient la sidebar, le formulaire de saisie d'un mouvement, la table d'historique, les statistiques, et les notifications.
+- **module2.js** : Backend Express gérant les routes `/api/mouvements`, la lecture/écriture des fichiers `mouvements.json` et `lots.json`, la validation des mouvements, la mise à jour des stocks, et le calcul des statistiques.
+- **mouvements.json** : Stocke tous les mouvements enregistrés (sorties de lots), avec leur quantité, date, opérateur, destination, commentaires, etc.
+- **lots.json** : Stocke les lots disponibles et leurs quantités restantes après chaque mouvement.
+
+### Fonctionnement détaillé
+
+#### 1. Saisie d'un mouvement
+- L'utilisateur sélectionne un lot MP, saisit la quantité à sortir, la date, l'opérateur, la destination et les commentaires.
+- En cliquant sur "Enregistrer", une requête POST est envoyée à `/api/mouvements`.
+- Le backend vérifie la validité des données, la disponibilité du stock, et enregistre le mouvement dans `mouvements.json`.
+- La quantité du lot est automatiquement mise à jour dans `lots.json`.
+
+#### 2. Historique des mouvements
+- L'historique affiche tous les mouvements enregistrés, paginés et filtrables via DataTables.
+- Les mouvements sont récupérés via `/api/mouvements` et affichés avec leurs informations (ID, lot, type, quantité, date, opérateur, destination, actions).
+- Chaque mouvement peut être consulté en détail ou supprimé via l'interface.
+
+#### 3. Statistiques et synthèse
+- Le module affiche des statistiques : nombre total de mouvements, mouvements du jour, mouvements du mois, lots épuisés.
+- Les statistiques sont calculées côté backend et affichées dans des cartes colorées.
+
+#### 4. Sécurité et permissions
+- L'accès au module est protégé par le système d'authentification (voir paragraphe 1).
+- L'opérateur est sélectionné dans le formulaire ou récupéré depuis la session utilisateur.
+
+#### 5. Sidebar et navigation
+- La sidebar fixe permet de naviguer entre les modules (Tableau de bord, Lots MP, Mouvements MP, OA/OF, KPI, Gestion Utilisateurs, Paramètres, Déconnexion).
+- Le style et le comportement de la sidebar sont harmonisés sur tous les modules.
+
+#### 6. Fichiers et données manipulés
+- **mouvements.json** : Chaque mouvement contient id, lotId, quantite, dateMouvement, operateur, destination, commentaires, timestamps.
+- **lots.json** : Chaque lot contient id, type, quantite, commande, dateReception, fournisseur, qualite, etc. La quantité est mise à jour à chaque mouvement.
+
+#### 7. Points techniques importants
+- Validation stricte des données côté backend (stock disponible, quantité, opérateur, etc.).
+- Utilisation de DataTables pour la pagination, la recherche et l'affichage dynamique.
+- Utilisation de Bootstrap 5 et FontAwesome pour le style.
+- Notifications en cas de succès ou d'erreur lors des opérations.
+- Toutes les opérations critiques (mouvements, mise à jour de stock) sont journalisées dans les fichiers JSON.
+
+---
+
+# 4. Module 3 : Gestion des Ordres d'Achat (OA) et Ordres de Fabrication (OF)
+
+Le module3 gère la création, le suivi et l'historique des Ordres d'Achat (OA) et des Ordres de Fabrication (OF). Il permet d'ajouter/modifier/supprimer des OA et OF, de suivre les quantités par référence, et d'afficher des statistiques et des alertes sur les écarts entre OA et OF.
+
+### Fichiers impliqués
+- **module3.html** : Interface principale du module. Contient la sidebar, le formulaire de saisie OA, la table d'historique OA, le suivi OA/OF par référence, les notifications et les statistiques.
+- **module3.js** : Backend Express gérant les routes `/api/oa`, `/api/of`, `/api/match`, la lecture/écriture des fichiers `oa.json` et `of.json`, la validation des données, la suppression et le suivi des quantités.
+- **oa.json** : Stocke tous les Ordres d'Achat, leurs articles, quantités commandées/reçues, statut, fournisseur, etc.
+- **of.json** : Stocke tous les Ordres de Fabrication, leurs articles, quantités, client, statut, etc.
+
+### Fonctionnement détaillé
+
+#### 1. Création et gestion des OA
+- L'utilisateur saisit les informations d'un nouvel OA (numéro, code commande, fournisseur, date, statut, livraison, priorité, commentaires, articles).
+- Les articles sont ajoutés avec leur référence, quantité, unité et prix.
+- Enregistrement via POST `/api/oa`, validation des données, ajout dans `oa.json`.
+- Historique des OA affiché dans une table, avec recherche et pagination.
+- Suppression possible via DELETE `/api/oa/:id`.
+
+#### 2. Création et gestion des OF
+- L'utilisateur saisit les informations d'un nouvel OF (numéro, client, date, statut, livraison, priorité, commentaires, articles).
+- Les articles sont ajoutés avec leur référence, quantité, unité et commande associée.
+- Enregistrement via POST `/api/of`, validation des données, ajout dans `of.json`.
+- Historique des OF affiché dans une table, avec recherche et pagination.
+- Suppression possible via DELETE `/api/of/:id`.
+
+#### 3. Suivi OA/OF par référence
+- Le module calcule pour chaque référence MP la quantité totale commandée en OA et la quantité totale utilisée en OF.
+- La différence est affichée, avec un statut (OK, Manquant, Excédent).
+- Suivi réalisé via GET `/api/match` qui compare les quantités OA et OF par référence.
+
+#### 4. Statistiques et synthèse
+- Affichage de statistiques : nombre total d'OA, nombre total d'OF, OA en attente, références manquantes.
+- Statistiques calculées côté backend et affichées dans des cartes colorées.
+
+#### 5. Sécurité et permissions
+- L'accès au module est protégé par le système d'authentification (voir paragraphe 1).
+- Les actions critiques (création, suppression) sont journalisées dans les fichiers JSON.
+
+#### 6. Sidebar et navigation
+- La sidebar fixe permet de naviguer entre les modules (Tableau de bord, Lots MP, Mouvements MP, OA/OF, KPI, Gestion Utilisateurs, Paramètres, Déconnexion).
+- Le style et le comportement de la sidebar sont harmonisés sur tous les modules.
+
+#### 7. Fichiers et données manipulés
+- **oa.json** : Chaque OA contient numero, codeCommande, fournisseur, date, statut, priorite, dateLivraison, commentaires, items (articles avec référence, quantité, unité, prix, quantiteRecue), timestamps.
+- **of.json** : Chaque OF contient id, numero, client, date, statut, priorite, dateLivraison, commentaires, items (articles avec référence, quantité, unité, commande associée), timestamps.
+
+#### 8. Points techniques importants
+- Validation stricte des données côté backend (champs obligatoires, articles, quantités, etc.).
+- Utilisation de DataTables pour la pagination, la recherche et l'affichage dynamique.
+- Utilisation de Bootstrap 5 et FontAwesome pour le style.
+- Notifications en cas de succès ou d'erreur lors des opérations.
+- Toutes les opérations critiques (création, suppression, suivi OA/OF) sont journalisées dans les fichiers JSON.
+
+---
+
+# 5. Module 4 : Tableau de bord KPI et Statistiques
+
+Le module4 est dédié à l'analyse et au suivi des indicateurs clés de performance (KPI) pour la gestion des matières premières. Il permet de visualiser les incidents, les délais de production, le taux de conformité, et d'explorer les données via des graphiques, des tableaux et des filtres avancés.
+
+### Fichiers impliqués
+- **module4.html** : Interface principale du module. Contient la sidebar, les cartes KPI, les graphiques, les filtres de période, les onglets d'incidents/délais/détails, les notifications et les tableaux de données.
+- **module4.js** : Backend Express gérant la route `/api/kpi`, la lecture des fichiers `lots.json`, `mouvements.json`, `oa.json`, `of.json`, le calcul des indicateurs, la préparation des données pour les graphiques et les tendances.
+- **lots.json** : Source des lots réceptionnés, utilisée pour les incidents, la conformité et les délais.
+- **mouvements.json** : Source des mouvements de lots, utilisée pour calculer les délais de production.
+- **oa.json** et **of.json** : Sources des OA et OF pour les analyses croisées et les synthèses.
+
+### Fonctionnement détaillé
+
+#### 1. Visualisation des KPI
+- Affichage de cartes KPI : nombre d'incidents MP, délai moyen réception → production, taux de conformité MP, avec tendances par rapport à la période précédente.
+- Les tendances sont calculées dynamiquement (hausse/baisse/stable).
+
+#### 2. Filtres et regroupements
+- Filtres par période (7/30/90 jours, mois, année, personnalisée) et par regroupement (journalier, hebdomadaire, mensuel).
+- Les données affichées (graphiques, tableaux) sont mises à jour selon les filtres appliqués.
+
+#### 3. Graphiques et tableaux
+- Graphiques d'évolution des incidents, répartition par type, évolution des délais, délais moyens par type MP.
+- Tableaux détaillés des incidents et des délais, exportables en PDF, Excel, CSV.
+
+#### 4. Détails et synthèse
+- Onglets pour explorer les incidents MP, les délais de production, et les détails des données.
+- Synthèse par période : incidents, délais moyens, taux de conformité, lots reçus, OF complétés.
+
+#### 5. Sécurité et permissions
+- L'accès au module est protégé par le système d'authentification (voir paragraphe 1).
+- Les actions critiques (export, analyse) sont journalisées.
+
+#### 6. Sidebar et navigation
+- La sidebar fixe permet de naviguer entre les modules (Tableau de bord, Lots MP, Mouvements MP, OA/OF, KPI, Gestion Utilisateurs, Paramètres, Déconnexion).
+- Le style et le comportement de la sidebar sont harmonisés sur tous les modules.
+
+#### 7. Fichiers et données manipulés
+- **lots.json** : Chaque lot contient id, type, quantite, commande, dateReception, fournisseur, qualite, etc.
+- **mouvements.json** : Chaque mouvement contient id, lotId, quantite, dateMouvement, operateur, destination, commentaires, timestamps.
+- **oa.json** et **of.json** : OA et OF pour les analyses croisées et la synthèse.
+
+#### 8. Points techniques importants
+- Calcul dynamique des indicateurs et tendances côté backend.
+- Utilisation de Chart.js, DataTables, Bootstrap 5 et FontAwesome pour la visualisation et le style.
+- Export des données en PDF, Excel, CSV.
+- Toutes les opérations critiques (calculs, export, analyse) sont journalisées dans les fichiers JSON.
+
+---
+
+# 6. Annexes et détails complémentaires
+
+## Exemples de structures JSON
+
+### Exemple d'utilisateur (`users.json`)
+```json
+{
+  "id": "hassan",
+  "password": "$2b$10$...", // hashé
+  "role": "admin",
+  "nom": "Hassan",
+  "email": "hassan@exemple.com"
+}
+```
+
+### Exemple de lot (`lots.json`)
+```json
+{
+  "id": "9999-ACIER-001-1756068487591",
+  "type": "Autre",
+  "quantite": 9999,
+  "commande": "9999",
+  "dateReception": "2025-08-24T20:48:07.591Z",
+  "fournisseur": "Fournisseur A",
+  "qualite": "En attente",
+  "oaId": "9999",
+  "oaArticleRef": "ACIER-001",
+  "oaQuantityReceived": 9999,
+  "username": "hassan",
+  "createdAt": "2025-08-24T20:48:07.680Z",
+  "updatedAt": "2025-08-24T20:48:07.681Z"
+}
+```
+
+### Exemple d'OA (`oa.json`)
+```json
+{
+  "numero": "OA-6407",
+  "codeCommande": "9999",
+  "fournisseur": "Fournisseur A",
+  "date": "2025-08-24",
+  "statut": "Partiellement livré",
+  "priorite": "Normale",
+  "dateLivraison": "2025-08-29",
+  "commentaires": "",
+  "items": [
+    {
+      "reference": "ACIER-001",
+      "quantite": "9999",
+      "unite": "kg",
+      "prix": "9",
+      "quantiteRecue": 9999
+    }
+  ],
+  "id": "9999",
+  "createdAt": "2025-08-24T13:44:14.694Z",
+  "updatedAt": "2025-08-24T13:44:14.694Z"
+}
+```
+
+### Exemple d'OF (`of.json`)
+```json
+{
+  "id": "f43d03fa-bd57-4553-b13b-73267d6ac6e7",
+  "numero": "OF-1891",
+  "client": "Client A",
+  "date": "2025-08-08",
+  "statut": "En cours",
+  "priorite": "Normale",
+  "dateLivraison": "2025-08-20",
+  "commentaires": "",
+  "items": [
+    {
+      "reference": "ACIER-002",
+      "quantite": "79",
+      "unite": "m",
+      "commande": "890 67"
+    }
+  ],
+  "createdAt": "2025-08-08T19:31:27.218Z",
+  "updatedAt": "2025-08-08T19:31:27.218Z"
+}
+```
+
+### Exemple de mouvement (`mouvements.json`)
+```json
+{
+  "id": "2f7be733-21d7-455b-a0ba-6af4852fc745",
+  "lotId": "jesa_454",
+  "quantite": 2,
+  "dateMouvement": "2025-08-08T09:27",
+  "operateur": "Operateur 1",
+  "destination": "Atelier peinture",
+  "commentaires": "",
+  "createdAt": "2025-08-08T09:28:03.643Z",
+  "updatedAt": "2025-08-08T09:28:03.643Z"
+}
+```
+
+## Exemples de requêtes API
+
+- **Authentification** :
+  - `POST /api/login` avec `{ username, password }` → retourne `{ token }`
+- **Recherche OA** :
+  - `GET /api/oa/{codeCommande}` → retourne les détails de l'OA
+- **Enregistrement lot** :
+  - `POST /api/lots` avec les données du lot
+- **Saisie mouvement** :
+  - `POST /api/mouvements` avec les données du mouvement
+- **Création OA/OF** :
+  - `POST /api/oa` ou `POST /api/of` avec les données de l'ordre
+- **Suivi OA/OF** :
+  - `GET /api/match` → retourne la synthèse par référence
+- **KPI** :
+  - `GET /api/kpi?dateStart=YYYY-MM-DD&dateEnd=YYYY-MM-DD&grouping=weekly`
+
+## Workflow utilisateur
+
+1. Connexion et authentification
+2. Réception MP (module1) : recherche OA, saisie réception, historique lots
+3. Mouvements MP (module2) : saisie mouvement, historique, statistiques
+4. OA/OF (module3) : création OA/OF, suivi, synthèse
+5. KPI (module4) : analyse incidents, délais, conformité, export
+6. Gestion utilisateurs et paramètres (module dédié)
+
+## Gestion des erreurs et sécurité
+
+- Toutes les routes API vérifient la validité des données et retournent des messages clairs en cas d'échec.
+- Les opérations critiques sont protégées par authentification JWT et contrôle des rôles.
+- Les fichiers JSON sont sauvegardés avec horodatage et journalisation des modifications.
+- Les formulaires frontend affichent des notifications en cas d'erreur ou de succès.
+
+## Technologies et bibliothèques utilisées
+
+- **Frontend** : HTML5, CSS3, Bootstrap 5, FontAwesome, DataTables, Chart.js, jQuery
+- **Backend** : Node.js, Express.js, JWT, bcrypt, fs
+- **Stockage** : Fichiers JSON (lots, OA, OF, mouvements, utilisateurs)
+
+## Sécurité et bonnes pratiques
+
+- Hashage des mots de passe utilisateurs
+- Vérification du token JWT à chaque requête
+- Contrôle des rôles pour l'accès aux modules
+- Validation stricte des données côté backend
+- Journalisation des opérations critiques
+- Protection contre les injections et les accès non autorisés
+
+## Personnalisation et évolutivité
+
+- Les références MP, fournisseurs, clients, opérateurs sont configurables dans les fichiers JSON
+- Les modules peuvent être étendus pour intégrer d'autres indicateurs ou fonctionnalités
+- L'architecture permet une migration facile vers une base de données si besoin
+
+---
